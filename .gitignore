@@ -1,0 +1,91 @@
+## Visual Studio / C# / .NET
+
+# Usuario y estado local de VS
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+launchSettings.json.user
+
+# Compilación
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+# Resultados de pruebas y cobertura
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+TestResults/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+.nuget/
+
+# Publicación
+PublishScripts/
+*.pubxml
+*.publishproj
+publish/
+
+# ReSharper / Rider / VS Code
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.idea/
+.vscode/
+
+# Temporales y logs
+*.log
+*.tmp
+*.temp
+*.cache
+*.tmp_proj
+~$*
+*~
+*.bak
+*.orig
+
+# Sistema operativo
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Datos sensibles y configuración local
+.env
+.env.*
+*.pfx
+*.snk
+*.key
+secrets.json
+appsettings.Local.json
+appsettings.*.Local.json
+
+# Bases de datos locales
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.sqlite
+*.db
