@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/SistemaPuntoVenta.Web/SistemaPuntoVenta.Web.csproj" />
+    <Project Path="src/SistemaPuntoVenta.Web/SistemaPuntoVenta.Web.csproj" DefaultStartup="true" />
     <Project Path="src/SistemaPuntoVenta.Application/SistemaPuntoVenta.Application.csproj" />
     <Project Path="src/SistemaPuntoVenta.Domain/SistemaPuntoVenta.Domain.csproj" />
     <Project Path="src/SistemaPuntoVenta.Infrastructure/SistemaPuntoVenta.Infrastructure.csproj" />
