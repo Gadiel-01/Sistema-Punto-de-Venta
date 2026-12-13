@@ -23,7 +23,7 @@ Sistema de Punto de Venta que permite gestionar catálogos (categorías, cliente
 
 | # | Nombre | Usuario de GitHub |
 |---|--------|-------------------|
-| 1 | _(completar)_ | _(completar)_ |
+| 1 | _(Rosanny)_ | _(Rosanny_W)_ |
 | 2 | _(completar)_ | _(completar)_ |
 | 3 | _(completar)_ | _(completar)_ | 
 | 4 | _(completar)_ | _(completar)_ | 
