@@ -24,8 +24,8 @@ Sistema de Punto de Venta que permite gestionar catálogos (categorías, cliente
 | # | Nombre | Usuario de GitHub |
 |---|--------|-------------------|
 | 1 | _(Rosanny)_ | _(Rosanny_W)_ |
-| 2 | _(completar)_ | _(completar)_ |
-| 3 | _(completar)_ | _(completar)_ | 
+| 2 | _(Gadier)_ | _(Gadiel_01)_ |
+| 3 | _(Jeycoll)_ | _(jcollcortez)_ | 
 | 4 | _(completar)_ | _(completar)_ | 
 
 ## Requisitos de la rúbrica (35 puntos)
