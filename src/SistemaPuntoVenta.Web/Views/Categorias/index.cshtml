@@ -1,0 +1,37 @@
+﻿@model IReadOnlyList<SistemaPuntoVenta.Domain.Entities.Categoria>
+
+@{
+    ViewData["Title"] = "Categorías";
+}
+
+<h1>Categorías</h1>
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">Agregar categoría</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var categoria in Model)
+        {
+            <tr>
+                <td>@categoria.Nombre</td>
+                <td>@categoria.Descripcion</td>
+                <td>
+                    <a asp-action="Detalle" asp-route-id="@categoria.Id">Ver</a> |
+                    <a asp-action="Editar" asp-route-id="@categoria.Id">Editar</a> |
+                    <form asp-action="Eliminar" asp-route-id="@categoria.Id" method="post" style="display:inline">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
