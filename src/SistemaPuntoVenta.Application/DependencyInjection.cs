@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using SistemaPuntoVenta.Application.Sistema;
 using SistemaPuntoVenta.Application.System;
+using SistemaPuntoVenta.Application.Ventas;
 
 namespace SistemaPuntoVenta.Application;
 
@@ -15,6 +16,9 @@ public static class DependencyInjection
         services.AddTransient<ProductoService>();
         services.AddTransient<CategoriaService>();
         services.AddTransient<ClienteService>();
+
+        // Servicio del módulo 3
+        services.AddTransient<VentaService>();
 
         return services;
     }

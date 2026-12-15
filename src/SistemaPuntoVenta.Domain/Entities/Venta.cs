@@ -15,4 +15,29 @@ public class Venta : EntidadBase
 
     public ICollection<DetalleVenta> Detalles { get; set; } = new List<DetalleVenta>();
     public Factura? Factura { get; set; }
+
+    /// <summary>Agrega un renglón con el precio actual del producto y descuenta su stock.</summary>
+    public void AgregarDetalle(Producto producto, decimal cantidad)
+    {
+        producto.DescontarStock(cantidad);
+
+        Detalles.Add(new DetalleVenta
+        {
+            ProductoId = producto.Id,
+            Producto = producto,
+            Cantidad = cantidad,
+            PrecioUnitario = producto.PrecioVenta,
+            Importe = Redondear(cantidad * producto.PrecioVenta)
+        });
+    }
+
+    /// <summary>Subtotal = suma de importes; ITBIS = subtotal x tasa; Total = subtotal + ITBIS.</summary>
+    public void CalcularTotales(decimal tasaItbis)
+    {
+        Subtotal = Detalles.Sum(d => d.Importe);
+        Itbis = Redondear(Subtotal * tasaItbis);
+        Total = Subtotal + Itbis;
+    }
+
+    private static decimal Redondear(decimal valor) => Math.Round(valor, 2, MidpointRounding.AwayFromZero);
 }

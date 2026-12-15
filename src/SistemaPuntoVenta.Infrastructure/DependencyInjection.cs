@@ -21,6 +21,7 @@ public static class DependencyInjection
         // Scoped: comparten el mismo DbContext dentro de una petición.
         services.AddScoped(typeof(IRepositorio<>), typeof(Repositorio<>));
         services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>();
+        services.AddScoped<IVentaRepositorio, VentaRepositorio>();
 
         // Singleton: no tiene estado, una sola instancia para toda la aplicación.
         services.AddSingleton<IRelojSistema, RelojSistema>();

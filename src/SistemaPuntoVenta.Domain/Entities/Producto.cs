@@ -19,4 +19,17 @@ public class Producto : EntidadBase
     public Categoria? Categoria { get; set; }
 
     public ICollection<DetalleVenta> DetallesVenta { get; set; } = new List<DetalleVenta>();
+
+    /// <summary>Regla de stock: nunca se vende más de lo que hay.</summary>
+    public void DescontarStock(decimal cantidad)
+    {
+        if (cantidad <= 0)
+            throw new ReglaNegocioException($"La cantidad de {Nombre} debe ser mayor que cero.");
+
+        if (cantidad > Stock)
+            throw new ReglaNegocioException(
+                $"No hay suficiente {Nombre}: pediste {cantidad:0.##} y quedan {Stock:0.##} ({UnidadMedida}).");
+
+        Stock -= cantidad;
+    }
 }

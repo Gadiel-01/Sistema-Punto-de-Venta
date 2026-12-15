@@ -1,0 +1,116 @@
+@using System.Globalization
+@using SistemaPuntoVenta.Domain.Entities
+@model SistemaPuntoVenta.Web.Models.NuevaVentaViewModel
+@{
+    ViewData["Title"] = "Nueva venta";
+    var productos = (List<Producto>)ViewBag.Productos;
+    var clientes = (List<Cliente>)ViewBag.Clientes;
+    var tasa = (decimal)ViewBag.TasaItbis;
+    string Num(decimal? n) => n?.ToString(CultureInfo.InvariantCulture) ?? "";
+}
+
+<h1>Nueva venta</h1>
+
+<form asp-action="Nueva" method="post" id="formVenta">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ClienteId" class="form-label">Cliente</label>
+        <select name="ClienteId" id="ClienteId" class="form-select">
+            @foreach (var cliente in clientes)
+            {
+                <option value="@cliente.Id" selected="@(cliente.Id == Model.ClienteId)">@cliente.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Producto</th><th style="width:11rem">Cantidad</th><th class="text-end" style="width:9rem">Importe</th><th style="width:5rem"></th></tr>
+        </thead>
+        <tbody id="renglones">
+            @for (var i = 0; i < Model.Renglones.Count; i++)
+            {
+                var renglon = Model.Renglones[i];
+                <tr>
+                    <td>
+                        <select name="Renglones[@i].ProductoId" class="form-select producto">
+                            <option value="">-- Selecciona --</option>
+                            @foreach (var p in productos)
+                            {
+                                <option value="@p.Id" data-precio="@Num(p.PrecioVenta)" disabled="@(p.Stock <= 0)"
+                                        selected="@(p.Id == renglon.ProductoId)">
+                                    @p.Nombre — RD$ @p.PrecioVenta.ToString("N2") (quedan @p.Stock.ToString("0.##") @p.UnidadMedida)
+                                </option>
+                            }
+                        </select>
+                    </td>
+                    <td><input name="Renglones[@i].Cantidad" value="@Num(renglon.Cantidad)" class="form-control cantidad" type="number" step="0.01" min="0.01" /></td>
+                    <td class="text-end importe">0.00</td>
+                    <td><button type="button" class="btn btn-outline-danger btn-sm quitar">Quitar</button></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <button type="button" id="agregar" class="btn btn-outline-primary mb-3">Agregar otro producto</button>
+
+    <div class="text-end mb-3">
+        <div>Subtotal: <span id="subtotal">0.00</span></div>
+        <div>ITBIS (@((tasa * 100).ToString("0.##")) %): <span id="itbis">0.00</span></div>
+        <div class="fs-4">Total: RD$ <strong id="total">0.00</strong></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar venta</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+<script>
+    // Vista previa en pantalla. Los valores que se guardan los calcula el servidor.
+    const tasa = @Num(tasa);
+    const cuerpo = document.getElementById('renglones');
+    const redondear = n => Math.round((n + Number.EPSILON) * 100) / 100;
+
+    function calcular() {
+        let subtotal = 0;
+        for (const fila of cuerpo.rows) {
+            const opcion = fila.querySelector('.producto').selectedOptions[0];
+            const cantidad = parseFloat(fila.querySelector('.cantidad').value) || 0;
+            const importe = redondear(cantidad * (parseFloat(opcion?.dataset.precio) || 0));
+            fila.querySelector('.importe').textContent = importe.toFixed(2);
+            subtotal += importe;
+        }
+        const itbis = redondear(subtotal * tasa);
+        document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+        document.getElementById('itbis').textContent = itbis.toFixed(2);
+        document.getElementById('total').textContent = (subtotal + itbis).toFixed(2);
+    }
+
+    // ASP.NET necesita índices seguidos: Renglones[0], Renglones[1], ...
+    function numerar() {
+        [...cuerpo.rows].forEach((fila, i) =>
+            fila.querySelectorAll('[name]').forEach(c => c.name = c.name.replace(/\[\d+\]/, `[${i}]`)));
+    }
+
+    document.getElementById('agregar').addEventListener('click', () => {
+        const fila = cuerpo.rows[0].cloneNode(true);
+        fila.querySelector('.producto').selectedIndex = 0;
+        fila.querySelector('.cantidad').value = '';
+        cuerpo.appendChild(fila);
+        numerar();
+        calcular();
+    });
+
+    cuerpo.addEventListener('click', e => {
+        if (!e.target.classList.contains('quitar') || cuerpo.rows.length === 1) return;
+        e.target.closest('tr').remove();
+        numerar();
+        calcular();
+    });
+
+    cuerpo.addEventListener('input', calcular);
+    cuerpo.addEventListener('change', calcular);
+    calcular();
+</script>
+}

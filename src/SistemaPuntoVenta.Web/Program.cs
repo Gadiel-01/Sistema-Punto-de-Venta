@@ -1,4 +1,5 @@
 using SistemaPuntoVenta.Application;
+using SistemaPuntoVenta.Application.Ventas;
 using SistemaPuntoVenta.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,8 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, relo
 // Inyección de dependencias: cada capa registra sus propios servicios.
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
+// Tasa de ITBIS: 18 % salvo que se indique otra en "Ventas:TasaItbis".
+builder.Services.AddSingleton(new OpcionesVenta(builder.Configuration.GetValue("Ventas:TasaItbis", 0.18m)));
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
@@ -25,6 +28,8 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+// Formato dominicano en todas las PC: el punto es el separador decimal.
+app.UseRequestLocalization("es-DO");
 app.UseRouting();
 app.UseAuthorization();
 app.MapStaticAssets();
