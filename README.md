@@ -114,7 +114,7 @@ Luego abre http://localhost:5265. La página de inicio muestra cuántos registro
 
 1. Instala [Tailscale](https://tailscale.com/download) y acepta la invitación del dueño del servidor.
 2. En `src/SistemaPuntoVenta.Web`, copia `appsettings.Local.example.json` como `appsettings.Local.json`.
-3. Escribe la IP de Tailscale del servidor y la clave que te den por privado.
+3. Escribe la clave que te den por privado (la IP del servidor ya viene puesta).
 
 `appsettings.Local.json` está en `.gitignore`: **nunca subas la clave a GitHub**. La PC servidor debe estar encendida y conectada a Tailscale.
 
