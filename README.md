@@ -140,9 +140,9 @@ La base compartida es de todos: avisa al equipo antes de aplicarle una migració
 
 | Integrante | Contribución |
 |------------|--------------|
-| Integrante 1 | _(Rosanny)_ | Módulo 2: CRUD de categorías, CRUD de clientes, CRUD de productos, Validaciones y Reglas de eliminación |
-| Integrante 2 (Gadier) | Módulo 1 y 4: arquitectura Onion, inyección de dependencias, EF Core, migraciones, seed y base de datos SQL Server entre otras cosas...|
-| Integrante 3 | _(Jeycoll)_ | Modulo 3: Registro de ventas con varios productos, Regla de stock, Cálculo de totales, Transacción única |
+| Integrante 1 (Rosanny) | Módulo 2: CRUD de categorías, CRUD de clientes, CRUD de productos, validaciones y reglas de eliminación |
+| Integrante 2 (Gadier) | Módulo 1 y 4: arquitectura Onion, inyección de dependencias, EF Core, migraciones, seed y base de datos SQL Server, entre otras cosas |
+| Integrante 3 (Jeycol) | Módulo 3: registro de ventas con varios productos, regla de stock, cálculo de totales y transacción única |
 
 
 ## Documentación
