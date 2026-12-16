@@ -41,9 +41,9 @@ public class VentasController(
 
         try
         {
-            var id = await ventaService.RegistrarAsync(modelo.ClienteId, lineas, ct);
-            TempData["Mensaje"] = "Venta registrada correctamente.";
-            return RedirectToAction(nameof(Detalle), new { id });
+            var registrada = await ventaService.RegistrarAsync(modelo.ClienteId, lineas, ct);
+            TempData["Mensaje"] = $"Venta registrada. Factura {registrada.NumeroFactura}.";
+            return RedirectToAction("Ver", "Facturas", new { id = registrada.FacturaId });
         }
         catch (ReglaNegocioException ex)
         {

@@ -36,5 +36,16 @@
     </tfoot>
 </table>
 
+@if (Model.Factura is not null)
+{
+    <a asp-controller="Facturas" asp-action="Ver" asp-route-id="@Model.Factura.Id" class="btn btn-success">Ver factura @Model.Factura.NumeroFormateado</a>
+}
+else
+{
+    <form asp-controller="Facturas" asp-action="Generar" method="post" class="d-inline">
+        <input type="hidden" name="ventaId" value="@Model.Id" />
+        <button type="submit" class="btn btn-success">Generar factura</button>
+    </form>
+}
 <a asp-action="Nueva" class="btn btn-primary">Nueva venta</a>
 <a asp-action="Index" class="btn btn-secondary">Volver a ventas</a>

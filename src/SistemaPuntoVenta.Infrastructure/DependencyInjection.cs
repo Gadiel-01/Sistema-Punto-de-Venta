@@ -22,6 +22,8 @@ public static class DependencyInjection
         services.AddScoped(typeof(IRepositorio<>), typeof(Repositorio<>));
         services.AddScoped<IUnidadDeTrabajo, UnidadDeTrabajo>();
         services.AddScoped<IVentaRepositorio, VentaRepositorio>();
+        services.AddScoped<IFacturaRepositorio, FacturaRepositorio>();
+        services.AddScoped<IGeneradorNumeroFactura, GeneradorNumeroFactura>();
 
         // Singleton: no tiene estado, una sola instancia para toda la aplicación.
         services.AddSingleton<IRelojSistema, RelojSistema>();

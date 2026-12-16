@@ -1,0 +1,48 @@
+/* Factura: en pantalla es una hoja centrada; al imprimir solo queda la hoja. */
+.factura {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    padding: 2rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.factura-encabezado {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 2px solid #333;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+}
+
+.factura-numero {
+    text-align: right;
+}
+
+.factura-numero strong {
+    font-size: 1.4rem;
+}
+
+@media print {
+    header, footer, .no-imprimir, .alert {
+        display: none !important;
+    }
+
+    body {
+        margin: 0;
+        background: #fff;
+    }
+
+    .factura {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    @page {
+        margin: 1.5cm;
+    }
+}

@@ -10,6 +10,7 @@ public class VentaService(
     IRepositorio<Producto> productos,
     IRepositorio<Cliente> clientes,
     IUnidadDeTrabajo unidadDeTrabajo,
+    IGeneradorNumeroFactura generadorFactura,
     IRelojSistema reloj,
     OpcionesVenta opciones)
 {
@@ -21,8 +22,8 @@ public class VentaService(
     public Task<Venta?> ObtenerAsync(int id, CancellationToken ct = default) =>
         ventas.ObtenerConDetallesAsync(id, ct);
 
-    /// <summary>Registra una venta con varios productos y devuelve su número.</summary>
-    public async Task<int> RegistrarAsync(
+    /// <summary>Registra una venta con varios productos y genera su factura.</summary>
+    public async Task<VentaRegistrada> RegistrarAsync(
         int clienteId, IReadOnlyCollection<LineaVenta> lineas, CancellationToken ct = default)
     {
         if (lineas.Count == 0)
@@ -60,12 +61,15 @@ public class VentaService(
             }
 
             venta.CalcularTotales(opciones.TasaItbis);
+
+            // La factura nace con la venta, dentro de la misma transacción.
+            venta.EmitirFactura(await generadorFactura.SiguienteAsync(ct), venta.Fecha);
             ventas.Agregar(venta);
 
-            // Un solo guardado: venta, detalles y stock van juntos.
+            // Un solo guardado: venta, detalles, stock y factura van juntos.
             await unidadDeTrabajo.GuardarCambiosAsync(ct);
         }, ct);
 
-        return venta.Id;
+        return new VentaRegistrada(venta.Id, venta.Factura!.Id, venta.Factura.NumeroFormateado);
     }
 }

@@ -333,6 +333,29 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.SecuenciaFactura", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("UltimoNumero")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SecuenciasFactura", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            UltimoNumero = 0
+                        });
+                });
+
             modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Venta", b =>
                 {
                     b.Property<int>("Id")

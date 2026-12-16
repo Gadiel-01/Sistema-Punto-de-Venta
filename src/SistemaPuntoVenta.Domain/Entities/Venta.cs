@@ -31,6 +31,15 @@ public class Venta : EntidadBase
         });
     }
 
+    /// <summary>Una venta tiene como máximo una factura.</summary>
+    public void EmitirFactura(int numero, DateTime fechaEmision)
+    {
+        if (Factura is not null)
+            throw new ReglaNegocioException("La venta ya tiene factura.");
+
+        Factura = new Factura { Numero = numero, FechaEmision = fechaEmision };
+    }
+
     /// <summary>Subtotal = suma de importes; ITBIS = subtotal x tasa; Total = subtotal + ITBIS.</summary>
     public void CalcularTotales(decimal tasaItbis)
     {

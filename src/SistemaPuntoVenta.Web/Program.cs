@@ -1,6 +1,7 @@
 using SistemaPuntoVenta.Application;
 using SistemaPuntoVenta.Application.Ventas;
 using SistemaPuntoVenta.Infrastructure;
+using SistemaPuntoVenta.Web.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,8 @@ builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, relo
 // Inyección de dependencias: cada capa registra sus propios servicios.
 builder.Services.AddControllersWithViews();
 builder.Services.AddApplication();
+// Datos del negocio que salen en la factura (sección "Negocio" de appsettings.json).
+builder.Services.AddSingleton(builder.Configuration.GetSection("Negocio").Get<DatosNegocio>() ?? new DatosNegocio());
 // Tasa de ITBIS: 18 % salvo que se indique otra en "Ventas:TasaItbis".
 builder.Services.AddSingleton(new OpcionesVenta(builder.Configuration.GetValue("Ventas:TasaItbis", 0.18m)));
 builder.Services.AddInfrastructure(builder.Configuration);

@@ -10,4 +10,7 @@ public class Factura : EntidadBase
 
     public int VentaId { get; set; }
     public Venta? Venta { get; set; }
+
+    /// <summary>Cómo se imprime el número: FAC-000001.</summary>
+    public string NumeroFormateado => $"FAC-{Numero:D6}";
 }
