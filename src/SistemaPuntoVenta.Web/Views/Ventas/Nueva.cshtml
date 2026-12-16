@@ -19,7 +19,7 @@
     <div class="panel">
         <div class="panel-cuerpo pb-2">
             <label asp-for="ClienteId" class="form-label">Cliente</label>
-            <select name="ClienteId" id="ClienteId" class="form-select" style="max-width: 28rem">
+            <select name="ClienteId" id="ClienteId" class="form-select campo-cliente">
                 @foreach (var cliente in clientes)
                 {
                     <option value="@cliente.Id" selected="@(cliente.Id == Model.ClienteId)">@cliente.Nombre</option>
@@ -30,7 +30,7 @@
         <div class="tabla-panel">
             <table class="table align-middle mb-0 venta-lineas">
                 <thead>
-                    <tr><th>Producto</th><th style="width:11rem">Cantidad</th><th class="num" style="width:9rem">Importe</th><th style="width:6rem"><span class="visually-hidden">Quitar</span></th></tr>
+                    <tr><th>Producto</th><th class="col-cantidad">Cantidad</th><th class="num col-importe">Importe</th><th class="col-quitar"><span class="visually-hidden">Quitar</span></th></tr>
                 </thead>
                 <tbody id="renglones">
                     @for (var i = 0; i < Model.Renglones.Count; i++)

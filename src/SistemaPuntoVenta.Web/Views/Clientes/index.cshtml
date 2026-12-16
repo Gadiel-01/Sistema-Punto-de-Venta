@@ -19,8 +19,16 @@
 }
 else
 {
+    <div class="barra">
+        <label class="buscador">
+            <span class="visually-hidden">Buscar</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input type="search" class="form-control" placeholder="Buscar por nombre, cédula o teléfono" data-filtro="tabla-clientes" autocomplete="off" />
+        </label>
+        <span class="barra-info" data-contador="tabla-clientes">@Model.Count clientes</span>
+    </div>
     <div class="tabla-panel">
-        <table class="table table-hover">
+        <table class="table table-hover" id="tabla-clientes">
             <thead>
                 <tr>
                     <th>Nombre</th>

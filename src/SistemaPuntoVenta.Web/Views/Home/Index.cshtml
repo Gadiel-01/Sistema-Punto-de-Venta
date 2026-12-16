@@ -1,56 +1,49 @@
 @model SistemaPuntoVenta.Application.Sistema.ResumenSistema
+@inject SistemaPuntoVenta.Web.Models.DatosNegocio Negocio
 
 @{
     ViewData["Title"] = "Inicio";
-    var hora = Model.ConsultadoEl.Hour;
-    var saludo = hora < 12 ? "Buenos días" : hora < 19 ? "Buenas tardes" : "Buenas noches";
-    var cuenta = new (string Nombre, int Cantidad)[]
-    {
-        ("Ventas registradas", Model.Ventas),
-        ("Productos", Model.Productos),
-        ("Clientes", Model.Clientes),
-        ("Categorías", Model.Categorias)
-    };
-    var atajos = new (string Controlador, string Titulo, string Descripcion)[]
-    {
-        ("Ventas", "Ventas", "Lo que se ha vendido y a quién"),
-        ("Facturas", "Facturas", "Buscar e imprimir un ticket"),
-        ("Productos", "Productos", "Precios y lo que queda en el almacén"),
-        ("Categorias", "Categorías", "Cómo está organizada la mercancía"),
-        ("Clientes", "Clientes", "La gente que compra en el colmado")
-    };
+    string Dato(string? valor) => string.IsNullOrWhiteSpace(valor) ? "Sin registrar" : valor;
 }
 
 <div class="pagina-cabecera">
     <div>
-        <h1>@saludo</h1>
+        <h1>Panel principal</h1>
         <p class="estado-conexion">Base de datos conectada · @Model.ConsultadoEl.ToString("dddd d 'de' MMMM, h:mm tt")</p>
     </div>
 </div>
 
+<div class="resumen">
+    <a asp-controller="Ventas" asp-action="Index"><span>Ventas registradas</span><strong>@Model.Ventas</strong></a>
+    <a asp-controller="Productos" asp-action="Index"><span>Productos</span><strong>@Model.Productos</strong></a>
+    <a asp-controller="Clientes" asp-action="Index"><span>Clientes</span><strong>@Model.Clientes</strong></a>
+    <a asp-controller="Categorias" asp-action="Index"><span>Categorías</span><strong>@Model.Categorias</strong></a>
+</div>
+
 <div class="inicio">
-    <section aria-labelledby="titulo-cuenta">
-        <h2 id="titulo-cuenta">La cuenta</h2>
-        <ul class="cuenta">
-            @foreach (var c in cuenta)
-            {
-                <li><span>@c.Nombre</span><span class="relleno" aria-hidden="true"></span><b>@c.Cantidad</b></li>
-            }
-        </ul>
+    <section class="panel" aria-labelledby="titulo-accesos">
+        <h2 class="panel-titulo" id="titulo-accesos">Accesos rápidos</h2>
+        <div class="panel-cuerpo">
+            <div class="accesos">
+                <a asp-controller="Ventas" asp-action="Nueva" class="btn btn-primary">Registrar venta</a>
+                <a asp-controller="Productos" asp-action="Crear" class="btn btn-secondary">Agregar producto</a>
+                <a asp-controller="Clientes" asp-action="Crear" class="btn btn-secondary">Agregar cliente</a>
+                <a asp-controller="Facturas" asp-action="Index" class="btn btn-secondary">Ver facturas</a>
+            </div>
+            <p class="nota">Cada venta registrada genera su factura automáticamente.</p>
+        </div>
     </section>
 
-    <section aria-labelledby="titulo-atajos">
-        <h2 id="titulo-atajos">¿Qué vas a hacer?</h2>
-        <ul class="atajos">
-            @foreach (var a in atajos)
-            {
-                <li>
-                    <a asp-controller="@a.Controlador" asp-action="Index">
-                        <span><strong>@a.Titulo</strong><small>@a.Descripcion</small></span>
-                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
-                    </a>
-                </li>
-            }
-        </ul>
+    <section class="panel" aria-labelledby="titulo-negocio">
+        <h2 class="panel-titulo" id="titulo-negocio">Datos del negocio</h2>
+        <div class="panel-cuerpo">
+            <dl class="detalle">
+                <dt>Nombre</dt><dd>@Dato(Negocio.Nombre)</dd>
+                <dt>Dirección</dt><dd>@Dato(Negocio.Direccion)</dd>
+                <dt>Teléfono</dt><dd>@Dato(Negocio.Telefono)</dd>
+                <dt>RNC</dt><dd>@Dato(Negocio.Rnc)</dd>
+            </dl>
+            <p class="nota">Estos datos salen en la factura. Se cambian en la sección <code>Negocio</code> de appsettings.json.</p>
+        </div>
     </section>
 </div>

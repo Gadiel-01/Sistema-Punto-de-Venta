@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Productos";
+    var agotados = Model.Count(p => p.Stock <= 0);
 }
 
 <div class="pagina-cabecera">
@@ -19,8 +20,16 @@
 }
 else
 {
+    <div class="barra">
+        <label class="buscador">
+            <span class="visually-hidden">Buscar</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.6"/><path d="m10.5 10.5 3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input type="search" class="form-control" placeholder="Buscar por código, nombre o unidad" data-filtro="tabla-productos" autocomplete="off" />
+        </label>
+        <span class="barra-info" data-contador="tabla-productos">@Model.Count productos · @agotados @(agotados == 1 ? "agotado" : "agotados")</span>
+    </div>
     <div class="tabla-panel">
-        <table class="table table-hover">
+        <table class="table table-hover" id="tabla-productos">
             <thead>
                 <tr>
                     <th>Código</th>
