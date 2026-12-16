@@ -1,7 +1,7 @@
 @model SistemaPuntoVenta.Domain.Entities.Factura
 @{
     ViewData["Title"] = $"Factura {Model.NumeroFormateado}";
-    var negocio = (SistemaPuntoVenta.Web.Models.DatosNegocio)ViewBag.Negocio;
+    var negocio = (SistemaPuntoVenta.Domain.Entities.Negocio)ViewBag.Negocio;
     var venta = Model.Venta!;
 }
 

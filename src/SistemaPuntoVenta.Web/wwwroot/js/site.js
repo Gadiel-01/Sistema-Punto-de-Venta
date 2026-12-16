@@ -1,4 +1,4 @@
-// Colmado POS - scripts generales.
+// Colmado JRG - scripts generales.
 
 // Búsqueda en tablas: un <input data-filtro="idDeLaTabla"> oculta las filas
 // que no contienen el texto escrito. Solo filtra lo que ya está en pantalla;

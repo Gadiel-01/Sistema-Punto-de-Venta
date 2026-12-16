@@ -192,6 +192,40 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
                     b.ToTable("Facturas");
                 });
 
+            modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Negocio", b =>
+                {
+                    b.Property<int>("Id")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Direccion")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Rnc")
+                        .HasMaxLength(11)
+                        .HasColumnType("nvarchar(11)");
+
+                    b.Property<string>("Telefono")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Negocio", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Nombre = "Colmado JRG"
+                        });
+                });
+
             modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Producto", b =>
                 {
                     b.Property<int>("Id")

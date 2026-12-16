@@ -1,0 +1,53 @@
+@model SistemaPuntoVenta.Web.Models.DatosNegocio
+
+@{
+    ViewData["Title"] = "Datos del negocio";
+}
+
+<div class="pagina-cabecera">
+    <div>
+        <h1>Datos del negocio</h1>
+        <p>Salen en el inicio y en el encabezado de cada factura.</p>
+    </div>
+</div>
+
+<div class="panel form-panel">
+<div class="panel-cuerpo">
+<form asp-action="Editar" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Nombre" class="form-label">Nombre</label>
+        <input asp-for="Nombre" class="form-control" maxlength="100" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Direccion" class="form-label">Dirección</label>
+        <input asp-for="Direccion" class="form-control" maxlength="200" placeholder="Calle, número y sector" />
+        <span asp-validation-for="Direccion" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Telefono" class="form-label">Teléfono</label>
+        <input asp-for="Telefono" class="form-control" maxlength="20" type="tel" placeholder="809-000-0000" />
+        <span asp-validation-for="Telefono" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Rnc" class="form-label">RNC</label>
+        <input asp-for="Rnc" class="form-control" maxlength="13" placeholder="Opcional" />
+        <span asp-validation-for="Rnc" class="text-danger"></span>
+    </div>
+
+    <div class="form-acciones">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+</div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

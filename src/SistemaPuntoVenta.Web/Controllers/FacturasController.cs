@@ -1,11 +1,11 @@
 using Microsoft.AspNetCore.Mvc;
 using SistemaPuntoVenta.Application.Facturas;
+using SistemaPuntoVenta.Application.Negocios;
 using SistemaPuntoVenta.Domain.Common;
-using SistemaPuntoVenta.Web.Models;
 
 namespace SistemaPuntoVenta.Web.Controllers;
 
-public class FacturasController(FacturaService facturaService, DatosNegocio negocio) : Controller
+public class FacturasController(FacturaService facturaService, NegocioService negocioService) : Controller
 {
     public async Task<IActionResult> Index(CancellationToken ct) =>
         View(await facturaService.ObtenerListadoAsync(ct));
@@ -17,7 +17,7 @@ public class FacturasController(FacturaService facturaService, DatosNegocio nego
         if (factura is null)
             return NotFound();
 
-        ViewBag.Negocio = negocio;
+        ViewBag.Negocio = await negocioService.ObtenerAsync(ct);
         return View(factura);
     }
 

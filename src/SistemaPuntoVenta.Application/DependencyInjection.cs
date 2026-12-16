@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using SistemaPuntoVenta.Application.Facturas;
+using SistemaPuntoVenta.Application.Negocios;
 using SistemaPuntoVenta.Application.Sistema;
 using SistemaPuntoVenta.Application.System;
 using SistemaPuntoVenta.Application.Ventas;
@@ -23,6 +24,9 @@ public static class DependencyInjection
 
         // Servicio del módulo 4
         services.AddTransient<FacturaService>();
+
+        // Datos del negocio (inicio y factura)
+        services.AddTransient<NegocioService>();
 
         return services;
     }

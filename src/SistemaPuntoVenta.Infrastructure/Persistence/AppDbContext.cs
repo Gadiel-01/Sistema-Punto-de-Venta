@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<DetalleVenta> DetallesVenta => Set<DetalleVenta>();
     public DbSet<Factura> Facturas => Set<Factura>();
     public DbSet<SecuenciaFactura> SecuenciasFactura => Set<SecuenciaFactura>();
+    public DbSet<Negocio> Negocio => Set<Negocio>();
 
     // Aplica todas las clases de la carpeta Configurations.
     protected override void OnModelCreating(ModelBuilder modelBuilder) =>

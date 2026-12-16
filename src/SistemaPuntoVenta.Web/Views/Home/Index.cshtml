@@ -1,9 +1,14 @@
 @model SistemaPuntoVenta.Application.Sistema.ResumenSistema
-@inject SistemaPuntoVenta.Web.Models.DatosNegocio Negocio
 
 @{
     ViewData["Title"] = "Inicio";
+    var Negocio = (SistemaPuntoVenta.Domain.Entities.Negocio)ViewBag.Negocio;
     string Dato(string? valor) => string.IsNullOrWhiteSpace(valor) ? "Sin registrar" : valor;
+}
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success">@mensaje</div>
 }
 
 <div class="pagina-cabecera">
@@ -35,7 +40,10 @@
     </section>
 
     <section class="panel" aria-labelledby="titulo-negocio">
-        <h2 class="panel-titulo" id="titulo-negocio">Datos del negocio</h2>
+        <div class="panel-titulo panel-titulo-accion">
+            <h2 id="titulo-negocio">Datos del negocio</h2>
+            <a asp-controller="Negocio" asp-action="Editar" class="btn btn-secondary btn-sm">Editar</a>
+        </div>
         <div class="panel-cuerpo">
             <dl class="detalle">
                 <dt>Nombre</dt><dd>@Dato(Negocio.Nombre)</dd>
@@ -43,7 +51,7 @@
                 <dt>Teléfono</dt><dd>@Dato(Negocio.Telefono)</dd>
                 <dt>RNC</dt><dd>@Dato(Negocio.Rnc)</dd>
             </dl>
-            <p class="nota">Estos datos salen en la factura. Se cambian en la sección <code>Negocio</code> de appsettings.json.</p>
+            <p class="nota">Estos datos salen en el encabezado de cada factura.</p>
         </div>
     </section>
 </div>

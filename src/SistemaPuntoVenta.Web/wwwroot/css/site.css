@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Colmado POS - hoja de estilos
+   Colmado JRG - hoja de estilos
    Diseño administrativo sencillo sobre Bootstrap 5.
    Paleta: verde oscuro (acciones y menú), verde suave (resaltes),
    fondo gris claro, blanco para el contenido y amarillo solo para la
@@ -80,17 +80,21 @@ h3 { font-size: 1rem; font-weight: 600; }
 }
 
 .marca {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+    display: block;
+    flex: 1 1 auto;
     color: #fff;
     text-decoration: none;
 }
 
 .marca:hover { color: #fff; }
-.marca svg { width: 30px; height: 30px; flex: none; }
-.marca span { font-size: 1.15rem; font-weight: 600; line-height: 1.1; }
-.marca small { display: block; color: #bcd3c5; font-size: 0.75rem; font-weight: 400; }
+
+/* Logo del colmado: ocupa el ancho del menú. */
+.marca img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio);
+}
 
 .rail-boton {
     display: none;
@@ -172,6 +176,17 @@ h3 { font-size: 1rem; font-weight: 600; }
     font-size: 1rem;
     font-weight: 600;
 }
+
+.panel-titulo-accion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+
+.panel-titulo-accion h2 { margin: 0; font-size: 1rem; font-weight: 600; }
 
 .estado-vacio { padding: 2.5rem 1.5rem; text-align: center; color: var(--texto-2); }
 .estado-vacio p { margin-bottom: 1rem; }
@@ -430,6 +445,8 @@ h3 { font-size: 1rem; font-weight: 600; }
     .app { grid-template-columns: 1fr; }
     .rail { position: static; height: auto; padding: 0.75rem 0; }
     .rail-cabeza { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+    .marca { flex: 0 0 auto; }
+    .marca img { width: auto; height: 48px; }
     .rail-boton { display: block; }
     .rail-menu { padding-top: 0.9rem; }
     .contenido { padding: 1.25rem 1rem 2.5rem; }
