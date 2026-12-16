@@ -27,6 +27,16 @@
             </select>
         </div>
 
+        <div class="panel-cuerpo buscador-venta">
+            <label for="busqueda" class="form-label">Buscar producto</label>
+            <div class="busqueda-fila">
+                <input id="busqueda" type="search" class="form-control" placeholder="Escribe el nombre o el código, por ejemplo: arroz o ABA-001" autocomplete="off" />
+                <button type="button" id="btnBuscar" class="btn btn-primary">Buscar</button>
+            </div>
+            <ul id="resultados" class="resultados" hidden></ul>
+            <p id="avisoBusqueda" class="aviso-busqueda" aria-live="polite"></p>
+        </div>
+
         <div class="tabla-panel">
             <table class="table align-middle mb-0 venta-lineas">
                 <thead>
@@ -79,6 +89,8 @@
 <script>
     // Vista previa en pantalla. Los valores que se guardan los calcula el servidor.
     const tasa = @Num(tasa);
+    const catalogo = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        productos.Select(p => new { id = p.Id, codigo = p.Codigo, nombre = p.Nombre, unidad = p.UnidadMedida, precio = p.PrecioVenta, stock = p.Stock })));
     const cuerpo = document.getElementById('renglones');
     const redondear = n => Math.round((n + Number.EPSILON) * 100) / 100;
 
@@ -122,5 +134,99 @@
     cuerpo.addEventListener('input', calcular);
     cuerpo.addEventListener('change', calcular);
     calcular();
+
+    // ---------- Búsqueda de productos ----------
+    const campo = document.getElementById('busqueda');
+    const lista = document.getElementById('resultados');
+    const aviso = document.getElementById('avisoBusqueda');
+    const normalizar = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const dinero = n => n.toLocaleString('es-DO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const MAXIMO = 8;
+    let encontrados = [];
+
+    function buscar() {
+        const texto = normalizar(campo.value.trim());
+        const coincidencias = catalogo.filter(p => normalizar(p.codigo + ' ' + p.nombre).includes(texto));
+        encontrados = coincidencias.slice(0, MAXIMO);
+        lista.innerHTML = '';
+        aviso.textContent = '';
+
+        if (coincidencias.length === 0) {
+            lista.hidden = true;
+            aviso.textContent = 'No hay productos que coincidan con “' + campo.value.trim() + '”.';
+            return;
+        }
+        for (const p of encontrados) {
+            const li = document.createElement('li');
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.dataset.id = p.id;
+            boton.disabled = p.stock <= 0;
+            const nombre = document.createElement('span');
+            nombre.className = 'res-nombre';
+            nombre.textContent = p.nombre;
+            const codigo = document.createElement('small');
+            codigo.textContent = p.codigo;
+            nombre.appendChild(codigo);
+            const detalle = document.createElement('span');
+            detalle.className = 'res-detalle';
+            detalle.textContent = 'RD$ ' + dinero(p.precio) + ' · ' + (p.stock <= 0 ? 'Agotado' : 'quedan ' + p.stock + ' ' + p.unidad);
+            boton.append(nombre, detalle);
+            li.appendChild(boton);
+            lista.appendChild(li);
+        }
+        lista.hidden = false;
+        if (coincidencias.length > MAXIMO)
+            aviso.textContent = 'Se muestran ' + MAXIMO + ' de ' + coincidencias.length + ' productos. Escribe más letras para afinar la búsqueda.';
+    }
+
+    // Agrega el producto a la venta: usa el primer renglón vacío, o crea uno nuevo.
+    // Si ya está en la venta, suma una unidad (el servidor no acepta el mismo producto dos veces).
+    function agregarProducto(id) {
+        const producto = catalogo.find(p => p.id === id);
+        if (!producto || producto.stock <= 0) return;
+
+        let fila = [...cuerpo.rows].find(f => f.querySelector('.producto').value === String(id));
+        if (fila) {
+            const cantidad = fila.querySelector('.cantidad');
+            const nueva = (parseFloat(cantidad.value) || 0) + 1;
+            if (nueva > producto.stock) {
+                aviso.textContent = 'Solo quedan ' + producto.stock + ' ' + producto.unidad + ' de ' + producto.nombre + '.';
+                return;
+            }
+            cantidad.value = nueva;
+        } else {
+            fila = [...cuerpo.rows].find(f => f.querySelector('.producto').value === '');
+            if (!fila) {
+                document.getElementById('agregar').click();
+                fila = cuerpo.rows[cuerpo.rows.length - 1];
+            }
+            fila.querySelector('.producto').value = String(id);
+            fila.querySelector('.cantidad').value = 1;
+        }
+        calcular();
+        aviso.textContent = producto.nombre + ' agregado a la venta.';
+        lista.hidden = true;
+        campo.value = '';
+        campo.focus();
+        fila.scrollIntoView({ block: 'nearest' });
+    }
+
+    document.getElementById('btnBuscar').addEventListener('click', buscar);
+    campo.addEventListener('input', () => { if (campo.value.trim() === '') { lista.hidden = true; aviso.textContent = ''; } else buscar(); });
+    campo.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {                     // Enter busca (y no envía la venta)
+            e.preventDefault();
+            if (lista.hidden) buscar();
+            const primero = encontrados.find(p => p.stock > 0);
+            if (primero && encontrados.length === 1) agregarProducto(primero.id);
+        } else if (e.key === 'Escape') {
+            campo.value = ''; lista.hidden = true; aviso.textContent = '';
+        }
+    });
+    lista.addEventListener('click', e => {
+        const boton = e.target.closest('button[data-id]');
+        if (boton) agregarProducto(parseInt(boton.dataset.id, 10));
+    });
 </script>
 }

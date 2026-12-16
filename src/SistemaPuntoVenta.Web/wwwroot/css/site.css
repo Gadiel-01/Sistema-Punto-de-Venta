@@ -401,6 +401,46 @@ h3 { font-size: 1rem; font-weight: 600; }
 /* ---------- Nueva venta ---------- */
 
 .campo-cliente { max-width: 28rem; }
+
+/* Buscador de productos de la venta */
+.buscador-venta { border-top: 1px solid var(--borde); background: #f8f9f8; }
+.busqueda-fila { display: flex; gap: 0.5rem; max-width: 40rem; }
+.busqueda-fila .form-control { flex: 1 1 auto; }
+
+.resultados {
+    max-width: 40rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    background: var(--blanco);
+    border: 1px solid var(--borde-fuerte);
+    border-radius: var(--radio);
+    overflow: hidden;
+}
+
+.resultados li + li { border-top: 1px solid var(--borde); }
+
+.resultados button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.9rem;
+    border: 0;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.resultados button:hover:not(:disabled), .resultados button:focus-visible { background: var(--verde-suave); }
+.resultados button:disabled { color: var(--texto-2); cursor: not-allowed; }
+.res-nombre { font-weight: 600; }
+.res-nombre small { margin-left: 0.6rem; font-weight: 400; color: var(--texto-2); }
+.res-detalle { color: var(--texto-2); font-size: 0.9rem; white-space: nowrap; }
+.aviso-busqueda { min-height: 1.4rem; margin: 0.4rem 0 0; color: var(--texto-2); font-size: 0.9rem; }
 .col-cantidad { width: 11rem; }
 .col-importe { width: 9rem; }
 .col-quitar { width: 6rem; }
@@ -456,6 +496,7 @@ h3 { font-size: 1rem; font-weight: 600; }
     .detalle dt { padding-bottom: 0; border-bottom: 0; }
     .totales { min-width: 0; width: 100%; }
     .buscador { max-width: none; }
+    .res-detalle { white-space: normal; text-align: right; }
 
     /* Cada renglón de la venta se apila en vez de comprimirse. */
     .venta-lineas thead { display: none; }
