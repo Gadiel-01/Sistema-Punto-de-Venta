@@ -27,7 +27,7 @@ Sistema de Punto de Venta orientado a un **colmado**, que permitirá gestionar c
 | 1 | _(Rosanny)_ | _(Rosanny_W)_ |
 | 2 | _(Gadier)_ | _(Gadiel_01)_ |
 | 3 | _(Jeycoll)_ | _(jcollcortez)_ | 
-| 4 | _(completar)_ | _(completar)_ | 
+
 
 ## Requisitos de la rúbrica (35 puntos)
 
@@ -140,10 +140,10 @@ La base compartida es de todos: avisa al equipo antes de aplicarle una migració
 
 | Integrante | Contribución |
 |------------|--------------|
-| Integrante 1 | _(pendiente)_ |
-| Integrante 2 (Gadier) | Módulo 1: arquitectura Onion, inyección de dependencias, EF Core, migraciones, seed y base de datos SQL Server |
-| Integrante 3 | _(pendiente)_ |
-| Integrante 4 | _(pendiente)_ |
+| Integrante 1 | _(Rosanny)_ | Módulo 2: CRUD de categorías, CRUD de clientes, CRUD de productos, Validaciones y Reglas de eliminación |
+| Integrante 2 (Gadier) | Módulo 1 y 4: arquitectura Onion, inyección de dependencias, EF Core, migraciones, seed y base de datos SQL Server entre otras cosas...|
+| Integrante 3 | _(Jeycoll)_ | Modulo 3: Registro de ventas con varios productos, Regla de stock, Cálculo de totales, Transacción única |
+
 
 ## Documentación
 
