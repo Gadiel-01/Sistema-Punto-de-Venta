@@ -2,108 +2,39 @@
 
 @{
     ViewData["Title"] = "Inicio";
+    var atajos = new (string Controlador, string Titulo, string Descripcion)[]
+    {
+        ("Ventas", "Ventas", "Registrar una venta y ver el historial"),
+        ("Facturas", "Facturas", "Consultar e imprimir facturas"),
+        ("Productos", "Productos", "Precios, existencias y unidades de medida"),
+        ("Categorias", "Categorías", "Organizar los productos del colmado"),
+        ("Clientes", "Clientes", "Datos de contacto de los clientes")
+    };
 }
 
-<div class="dashboard">
-
-    <section class="dashboard-header">
-        <div>
-            <span class="dashboard-eyebrow">PANEL PRINCIPAL</span>
-            <h1>Sistema de Punto de Venta</h1>
-            <p class="dashboard-subtitle">
-                Bienvenido al sistema de gestión de Colmado POS.
-            </p>
-        </div>
-
-        <div class="dashboard-status">
-            <span class="status-indicator"></span>
-            <span>Conectado a la base de datos</span>
-        </div>
-    </section>
-
-    <section class="dashboard-summary">
-        <div class="section-heading">
-            <div>
-                <h2>Resumen general</h2>
-                <p>Estado actual del negocio</p>
-            </div>
-
-            <span class="dashboard-date">
-                Consultado el @Model.ConsultadoEl.ToString("dd/MM/yyyy HH:mm")
-            </span>
-        </div>
-
-        <div class="dashboard-stats">
-            @foreach (var (titulo, cantidad) in new[]
-            {
-                ("Categorías", Model.Categorias),
-                ("Productos", Model.Productos),
-                ("Clientes", Model.Clientes),
-                ("Ventas", Model.Ventas)
-            })
-            {
-                <div class="stat-card">
-                    <div class="stat-card-content">
-                        <span class="stat-card-label">@titulo</span>
-                        <span class="stat-card-number">@cantidad</span>
-                        <span class="stat-card-description">Registros registrados</span>
-                    </div>
-                </div>
-            }
-        </div>
-    </section>
-
-    <section class="dashboard-management">
-        <div class="section-heading">
-            <div>
-                <h2>Gestión del negocio</h2>
-                <p>Accede a las principales áreas del sistema.</p>
-            </div>
-        </div>
-
-        <div class="management-grid">
-
-            <a class="management-card"
-               asp-controller="Ventas"
-               asp-action="Index">
-                <div class="management-card-content">
-                    <h3>Ventas</h3>
-                    <p>Registra ventas y consulta el historial.</p>
-                </div>
-                <span class="management-card-link">Abrir →</span>
-            </a>
-
-            <a class="management-card"
-               asp-controller="Productos"
-               asp-action="Index">
-                <div class="management-card-content">
-                    <h3>Productos</h3>
-                    <p>Consulta y administra los productos del colmado.</p>
-                </div>
-                <span class="management-card-link">Administrar →</span>
-            </a>
-
-            <a class="management-card"
-               asp-controller="Categorias"
-               asp-action="Index">
-                <div class="management-card-content">
-                    <h3>Categorías</h3>
-                    <p>Organiza y administra las categorías de productos.</p>
-                </div>
-                <span class="management-card-link">Administrar →</span>
-            </a>
-
-            <a class="management-card"
-               asp-controller="Clientes"
-               asp-action="Index">
-                <div class="management-card-content">
-                    <h3>Clientes</h3>
-                    <p>Consulta y administra la información de los clientes.</p>
-                </div>
-                <span class="management-card-link">Administrar →</span>
-            </a>
-
-        </div>
-    </section>
-
+<div class="pagina-cabecera">
+    <div>
+        <h1>Panel principal</h1>
+        <p class="estado-conexion">Conectado a la base de datos · consultado el @Model.ConsultadoEl.ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
 </div>
+
+<section class="panel resumen" aria-label="Resumen del negocio">
+    <div><strong>@Model.Ventas</strong><span>Ventas</span></div>
+    <div><strong>@Model.Productos</strong><span>Productos</span></div>
+    <div><strong>@Model.Clientes</strong><span>Clientes</span></div>
+    <div><strong>@Model.Categorias</strong><span>Categorías</span></div>
+</section>
+
+<h2 class="mb-3">Ir a</h2>
+<ul class="panel atajos">
+    @foreach (var a in atajos)
+    {
+        <li>
+            <a asp-controller="@a.Controlador" asp-action="Index">
+                <span><strong>@a.Titulo</strong><small>@a.Descripcion</small></span>
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+        </li>
+    }
+</ul>

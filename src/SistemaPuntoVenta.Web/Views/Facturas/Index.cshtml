@@ -3,29 +3,41 @@
     ViewData["Title"] = "Facturas";
 }
 
-<h1>Facturas</h1>
+<div class="pagina-cabecera">
+    <div>
+        <h1>Facturas</h1>
+        <p>Se generan solas al registrar una venta.</p>
+    </div>
+</div>
 
+<div class="panel">
 @if (Model.Count == 0)
 {
-    <p class="text-muted">Todavía no hay facturas. Se generan solas al registrar una venta.</p>
+    <div class="estado-vacio">
+        <p>Todavía no hay facturas.</p>
+        <a asp-controller="Ventas" asp-action="Nueva" class="btn btn-primary">Registrar una venta</a>
+    </div>
 }
 else
 {
-    <table class="table">
-        <thead>
-            <tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th class="text-end">Total</th><th></th></tr>
-        </thead>
-        <tbody>
-            @foreach (var f in Model)
-            {
-                <tr>
-                    <td>@f.NumeroFormateado</td>
-                    <td>@f.FechaEmision.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@f.Venta?.Cliente?.Nombre</td>
-                    <td class="text-end">RD$ @f.Venta?.Total.ToString("N2")</td>
-                    <td><a asp-action="Ver" asp-route-id="@f.Id">Ver / imprimir</a></td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="tabla-panel">
+        <table class="table table-hover">
+            <thead>
+                <tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th class="num">Total</th><th><span class="visually-hidden">Acciones</span></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var f in Model)
+                {
+                    <tr>
+                        <td>@f.NumeroFormateado</td>
+                        <td>@f.FechaEmision.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@f.Venta?.Cliente?.Nombre</td>
+                        <td class="num">RD$ @f.Venta?.Total.ToString("N2")</td>
+                        <td><div class="acciones"><a class="acc" asp-action="Ver" asp-route-id="@f.Id">Ver / imprimir</a></div></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
+</div>

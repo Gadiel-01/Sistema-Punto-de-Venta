@@ -1,11 +1,15 @@
-﻿@model SistemaPuntoVenta.Domain.Entities.Cliente
+@model SistemaPuntoVenta.Domain.Entities.Cliente
 
 @{
     ViewData["Title"] = "Agregar cliente";
 }
 
-<h1>Agregar cliente</h1>
+<div class="pagina-cabecera">
+    <h1>Agregar cliente</h1>
+</div>
 
+<div class="panel form-panel">
+<div class="panel-cuerpo">
 <form asp-action="Crear" method="post">
     <div class="mb-3">
         <label asp-for="Nombre" class="form-label"></label>
@@ -28,6 +32,10 @@
         <textarea asp-for="Direccion" class="form-control"></textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cliente</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    <div class="form-acciones">
+        <button type="submit" class="btn btn-primary">Guardar cliente</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
 </form>
+</div>
+</div>

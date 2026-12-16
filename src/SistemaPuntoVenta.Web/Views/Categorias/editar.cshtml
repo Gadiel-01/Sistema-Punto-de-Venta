@@ -1,11 +1,15 @@
-﻿@model SistemaPuntoVenta.Domain.Entities.Categoria
+@model SistemaPuntoVenta.Domain.Entities.Categoria
 
 @{
     ViewData["Title"] = "Editar categoría";
 }
 
-<h1>Editar categoría</h1>
+<div class="pagina-cabecera">
+    <h1>Editar categoría</h1>
+</div>
 
+<div class="panel form-panel">
+<div class="panel-cuerpo">
 <form asp-action="Editar" method="post">
     <input type="hidden" asp-for="Id" />
 
@@ -19,6 +23,10 @@
         <textarea asp-for="Descripcion" class="form-control"></textarea>
     </div>
 
-    <button type="submit" class="btn btn-primary">Guardar cambios</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    <div class="form-acciones">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
 </form>
+</div>
+</div>

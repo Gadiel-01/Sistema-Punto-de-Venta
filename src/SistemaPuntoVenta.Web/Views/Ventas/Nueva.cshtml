@@ -9,60 +9,70 @@
     string Num(decimal? n) => n?.ToString(CultureInfo.InvariantCulture) ?? "";
 }
 
-<h1>Nueva venta</h1>
+<div class="pagina-cabecera">
+    <h1>Nueva venta</h1>
+</div>
 
 <form asp-action="Nueva" method="post" id="formVenta">
     <div asp-validation-summary="All" class="text-danger"></div>
 
-    <div class="mb-3">
-        <label asp-for="ClienteId" class="form-label">Cliente</label>
-        <select name="ClienteId" id="ClienteId" class="form-select">
-            @foreach (var cliente in clientes)
-            {
-                <option value="@cliente.Id" selected="@(cliente.Id == Model.ClienteId)">@cliente.Nombre</option>
-            }
-        </select>
+    <div class="panel">
+        <div class="panel-cuerpo pb-2">
+            <label asp-for="ClienteId" class="form-label">Cliente</label>
+            <select name="ClienteId" id="ClienteId" class="form-select" style="max-width: 28rem">
+                @foreach (var cliente in clientes)
+                {
+                    <option value="@cliente.Id" selected="@(cliente.Id == Model.ClienteId)">@cliente.Nombre</option>
+                }
+            </select>
+        </div>
+
+        <div class="tabla-panel">
+            <table class="table align-middle mb-0 venta-lineas">
+                <thead>
+                    <tr><th>Producto</th><th style="width:11rem">Cantidad</th><th class="num" style="width:9rem">Importe</th><th style="width:6rem"><span class="visually-hidden">Quitar</span></th></tr>
+                </thead>
+                <tbody id="renglones">
+                    @for (var i = 0; i < Model.Renglones.Count; i++)
+                    {
+                        var renglon = Model.Renglones[i];
+                        <tr>
+                            <td>
+                                <select name="Renglones[@i].ProductoId" class="form-select producto" aria-label="Producto">
+                                    <option value="">-- Selecciona --</option>
+                                    @foreach (var p in productos)
+                                    {
+                                        <option value="@p.Id" data-precio="@Num(p.PrecioVenta)" disabled="@(p.Stock <= 0)"
+                                                selected="@(p.Id == renglon.ProductoId)">
+                                            @p.Nombre — RD$ @p.PrecioVenta.ToString("N2") (quedan @p.Stock.ToString("0.##") @p.UnidadMedida)
+                                        </option>
+                                    }
+                                </select>
+                            </td>
+                            <td><input name="Renglones[@i].Cantidad" value="@Num(renglon.Cantidad)" class="form-control cantidad" type="number" step="0.01" min="0.01" aria-label="Cantidad" /></td>
+                            <td class="num importe">0.00</td>
+                            <td class="text-end"><button type="button" class="btn btn-outline-danger btn-sm quitar">Quitar</button></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="venta-pie">
+            <button type="button" id="agregar" class="btn btn-outline-primary">Agregar otro producto</button>
+
+            <div class="totales" aria-live="polite">
+                <div><span>Subtotal</span><span id="subtotal">0.00</span></div>
+                <div><span>ITBIS (@((tasa * 100).ToString("0.##")) %)</span><span id="itbis">0.00</span></div>
+                <div class="total-final"><span>Total</span><span>RD$ <span id="total">0.00</span></span></div>
+            </div>
+        </div>
     </div>
 
-    <table class="table align-middle">
-        <thead>
-            <tr><th>Producto</th><th style="width:11rem">Cantidad</th><th class="text-end" style="width:9rem">Importe</th><th style="width:5rem"></th></tr>
-        </thead>
-        <tbody id="renglones">
-            @for (var i = 0; i < Model.Renglones.Count; i++)
-            {
-                var renglon = Model.Renglones[i];
-                <tr>
-                    <td>
-                        <select name="Renglones[@i].ProductoId" class="form-select producto">
-                            <option value="">-- Selecciona --</option>
-                            @foreach (var p in productos)
-                            {
-                                <option value="@p.Id" data-precio="@Num(p.PrecioVenta)" disabled="@(p.Stock <= 0)"
-                                        selected="@(p.Id == renglon.ProductoId)">
-                                    @p.Nombre — RD$ @p.PrecioVenta.ToString("N2") (quedan @p.Stock.ToString("0.##") @p.UnidadMedida)
-                                </option>
-                            }
-                        </select>
-                    </td>
-                    <td><input name="Renglones[@i].Cantidad" value="@Num(renglon.Cantidad)" class="form-control cantidad" type="number" step="0.01" min="0.01" /></td>
-                    <td class="text-end importe">0.00</td>
-                    <td><button type="button" class="btn btn-outline-danger btn-sm quitar">Quitar</button></td>
-                </tr>
-            }
-        </tbody>
-    </table>
-
-    <button type="button" id="agregar" class="btn btn-outline-primary mb-3">Agregar otro producto</button>
-
-    <div class="text-end mb-3">
-        <div>Subtotal: <span id="subtotal">0.00</span></div>
-        <div>ITBIS (@((tasa * 100).ToString("0.##")) %): <span id="itbis">0.00</span></div>
-        <div class="fs-4">Total: RD$ <strong id="total">0.00</strong></div>
+    <div class="form-acciones mt-3">
+        <button type="submit" class="btn btn-primary">Registrar venta</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
     </div>
-
-    <button type="submit" class="btn btn-primary">Registrar venta</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>
 
 @section Scripts {

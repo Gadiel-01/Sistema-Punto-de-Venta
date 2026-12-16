@@ -1,21 +1,24 @@
-/* Factura: en pantalla es una hoja centrada; al imprimir solo queda la hoja. */
+/* Factura: en pantalla es una hoja de papel; al imprimir solo queda la hoja, en blanco y negro. */
 .factura {
     max-width: 800px;
     margin: 0 auto 2rem;
-    padding: 2rem;
+    padding: 2.25rem;
     background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    border: 1px solid var(--linea, #ddd);
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(35, 33, 28, 0.06);
 }
 
 .factura-encabezado {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    border-bottom: 2px solid #333;
-    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--tinta, #333);
+    margin-bottom: 1.25rem;
     padding-bottom: 1rem;
 }
+
+.factura-encabezado h2 { margin: 0 0 0.25rem; }
 
 .factura-numero {
     text-align: right;
@@ -35,12 +38,17 @@
         background: #fff;
     }
 
+    main { padding: 0; }
+
     .factura {
         max-width: none;
         margin: 0;
         padding: 0;
         border: 0;
+        box-shadow: none;
     }
+
+    .table thead th { background: transparent; border-bottom: 1px solid #000; }
 
     @page {
         margin: 1.5cm;

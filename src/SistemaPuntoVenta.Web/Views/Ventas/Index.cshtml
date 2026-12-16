@@ -3,37 +3,45 @@
     ViewData["Title"] = "Ventas";
 }
 
-<h1>Ventas</h1>
+<div class="pagina-cabecera">
+    <h1>Ventas</h1>
+    <a asp-action="Nueva" class="btn btn-primary">Nueva venta</a>
+</div>
 
 @if (TempData["Error"] is string error)
 {
     <div class="alert alert-danger">@error</div>
 }
 
-<p><a asp-action="Nueva" class="btn btn-primary">Nueva venta</a></p>
-
+<div class="panel">
 @if (Model.Count == 0)
 {
-    <p class="text-muted">Todavía no hay ventas registradas.</p>
+    <div class="estado-vacio">
+        <p>Todavía no hay ventas registradas.</p>
+        <a asp-action="Nueva" class="btn btn-primary">Registrar la primera venta</a>
+    </div>
 }
 else
 {
-    <table class="table">
-        <thead>
-            <tr><th>Venta</th><th>Factura</th><th>Fecha</th><th>Cliente</th><th class="text-end">Total</th><th></th></tr>
-        </thead>
-        <tbody>
-            @foreach (var venta in Model)
-            {
-                <tr>
-                    <td>#@venta.Id</td>
-                    <td>@(venta.Factura?.NumeroFormateado ?? "—")</td>
-                    <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@venta.Cliente?.Nombre</td>
-                    <td class="text-end">RD$ @venta.Total.ToString("N2")</td>
-                    <td><a asp-action="Detalle" asp-route-id="@venta.Id">Ver</a></td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="tabla-panel">
+        <table class="table table-hover">
+            <thead>
+                <tr><th>Venta</th><th>Factura</th><th>Fecha</th><th>Cliente</th><th class="num">Total</th><th><span class="visually-hidden">Acciones</span></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var venta in Model)
+                {
+                    <tr>
+                        <td>#@venta.Id</td>
+                        <td>@(venta.Factura?.NumeroFormateado ?? "—")</td>
+                        <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@venta.Cliente?.Nombre</td>
+                        <td class="num">RD$ @venta.Total.ToString("N2")</td>
+                        <td><div class="acciones"><a class="acc" asp-action="Detalle" asp-route-id="@venta.Id">Ver</a></div></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
+</div>
