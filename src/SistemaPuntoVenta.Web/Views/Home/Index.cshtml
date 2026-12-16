@@ -2,39 +2,55 @@
 
 @{
     ViewData["Title"] = "Inicio";
+    var hora = Model.ConsultadoEl.Hour;
+    var saludo = hora < 12 ? "Buenos días" : hora < 19 ? "Buenas tardes" : "Buenas noches";
+    var cuenta = new (string Nombre, int Cantidad)[]
+    {
+        ("Ventas registradas", Model.Ventas),
+        ("Productos", Model.Productos),
+        ("Clientes", Model.Clientes),
+        ("Categorías", Model.Categorias)
+    };
     var atajos = new (string Controlador, string Titulo, string Descripcion)[]
     {
-        ("Ventas", "Ventas", "Registrar una venta y ver el historial"),
-        ("Facturas", "Facturas", "Consultar e imprimir facturas"),
-        ("Productos", "Productos", "Precios, existencias y unidades de medida"),
-        ("Categorias", "Categorías", "Organizar los productos del colmado"),
-        ("Clientes", "Clientes", "Datos de contacto de los clientes")
+        ("Ventas", "Ventas", "Lo que se ha vendido y a quién"),
+        ("Facturas", "Facturas", "Buscar e imprimir un ticket"),
+        ("Productos", "Productos", "Precios y lo que queda en el almacén"),
+        ("Categorias", "Categorías", "Cómo está organizada la mercancía"),
+        ("Clientes", "Clientes", "La gente que compra en el colmado")
     };
 }
 
 <div class="pagina-cabecera">
     <div>
-        <h1>Panel principal</h1>
-        <p class="estado-conexion">Conectado a la base de datos · consultado el @Model.ConsultadoEl.ToString("dd/MM/yyyy HH:mm")</p>
+        <h1>@saludo</h1>
+        <p class="estado-conexion">Base de datos conectada · @Model.ConsultadoEl.ToString("dddd d 'de' MMMM, h:mm tt")</p>
     </div>
 </div>
 
-<section class="panel resumen" aria-label="Resumen del negocio">
-    <div><strong>@Model.Ventas</strong><span>Ventas</span></div>
-    <div><strong>@Model.Productos</strong><span>Productos</span></div>
-    <div><strong>@Model.Clientes</strong><span>Clientes</span></div>
-    <div><strong>@Model.Categorias</strong><span>Categorías</span></div>
-</section>
+<div class="inicio">
+    <section aria-labelledby="titulo-cuenta">
+        <h2 id="titulo-cuenta">La cuenta</h2>
+        <ul class="cuenta">
+            @foreach (var c in cuenta)
+            {
+                <li><span>@c.Nombre</span><span class="relleno" aria-hidden="true"></span><b>@c.Cantidad</b></li>
+            }
+        </ul>
+    </section>
 
-<h2 class="mb-3">Ir a</h2>
-<ul class="panel atajos">
-    @foreach (var a in atajos)
-    {
-        <li>
-            <a asp-controller="@a.Controlador" asp-action="Index">
-                <span><strong>@a.Titulo</strong><small>@a.Descripcion</small></span>
-                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </a>
-        </li>
-    }
-</ul>
+    <section aria-labelledby="titulo-atajos">
+        <h2 id="titulo-atajos">¿Qué vas a hacer?</h2>
+        <ul class="atajos">
+            @foreach (var a in atajos)
+            {
+                <li>
+                    <a asp-controller="@a.Controlador" asp-action="Index">
+                        <span><strong>@a.Titulo</strong><small>@a.Descripcion</small></span>
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" stroke="currentColor" stroke-width="2" stroke-linecap="square" /></svg>
+                    </a>
+                </li>
+            }
+        </ul>
+    </section>
+</div>

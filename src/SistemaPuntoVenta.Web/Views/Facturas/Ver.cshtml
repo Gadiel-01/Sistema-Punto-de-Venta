@@ -9,60 +9,59 @@
 
 @if (TempData["Mensaje"] is string mensaje)
 {
-    <div class="alert alert-success">@mensaje</div>
+    <div class="alert alert-success no-imprimir">@mensaje</div>
 }
 
 <div class="pagina-cabecera no-imprimir">
     <h1>Factura @Model.NumeroFormateado</h1>
     <div class="d-flex flex-wrap gap-2">
-    <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir factura</button>
-    <a asp-controller="Ventas" asp-action="Nueva" class="btn btn-outline-primary">Nueva venta</a>
-    <a asp-action="Index" class="btn btn-secondary">Todas las facturas</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir</button>
+        <a asp-controller="Ventas" asp-action="Nueva" class="btn btn-secondary">Nueva venta</a>
+        <a asp-action="Index" class="btn btn-secondary">Todas las facturas</a>
     </div>
 </div>
 
-<article class="factura">
-    <div class="factura-encabezado">
-        <div>
-            <h2 class="mb-1">@negocio.Nombre</h2>
-            @if (!string.IsNullOrWhiteSpace(negocio.Direccion)) { <div>@negocio.Direccion</div> }
-            @if (!string.IsNullOrWhiteSpace(negocio.Telefono)) { <div>Tel. @negocio.Telefono</div> }
-            @if (!string.IsNullOrWhiteSpace(negocio.Rnc)) { <div>RNC @negocio.Rnc</div> }
-        </div>
-        <div class="factura-numero">
-            <div>FACTURA</div>
-            <strong>@Model.NumeroFormateado</strong>
-            <div>@Model.FechaEmision.ToString("dd/MM/yyyy HH:mm")</div>
-        </div>
-    </div>
+<article class="ticket" aria-label="Factura @Model.NumeroFormateado">
+    <header class="ticket-centro">
+        <strong class="ticket-negocio">@negocio.Nombre</strong>
+        @if (!string.IsNullOrWhiteSpace(negocio.Direccion)) { <div>@negocio.Direccion</div> }
+        @if (!string.IsNullOrWhiteSpace(negocio.Telefono)) { <div>Tel. @negocio.Telefono</div> }
+        @if (!string.IsNullOrWhiteSpace(negocio.Rnc)) { <div>RNC @negocio.Rnc</div> }
+    </header>
 
-    <p>
-        <strong>Cliente:</strong> @venta.Cliente?.Nombre<br />
-        @if (!string.IsNullOrWhiteSpace(venta.Cliente?.Cedula)) { <span><strong>Cédula:</strong> @venta.Cliente!.Cedula<br /></span> }
-        <strong>Venta:</strong> #@venta.Id
-    </p>
+    <hr />
 
-    <table class="table">
-        <thead>
-            <tr><th>Producto</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Importe</th></tr>
-        </thead>
-        <tbody>
-            @foreach (var d in venta.Detalles)
-            {
-                <tr>
-                    <td>@d.Producto?.Nombre</td>
-                    <td class="num">@d.Cantidad.ToString("0.##") @d.Producto?.UnidadMedida</td>
-                    <td class="num">@d.PrecioUnitario.ToString("N2")</td>
-                    <td class="num">@d.Importe.ToString("N2")</td>
-                </tr>
-            }
-        </tbody>
-        <tfoot>
-            <tr><th colspan="3" class="num">Subtotal</th><td class="num">@venta.Subtotal.ToString("N2")</td></tr>
-            <tr><th colspan="3" class="num">ITBIS</th><td class="num">@venta.Itbis.ToString("N2")</td></tr>
-            <tr><th colspan="3" class="num">Total</th><td class="num"><strong>RD$ @venta.Total.ToString("N2")</strong></td></tr>
-        </tfoot>
-    </table>
+    <div class="ticket-fila"><span>Factura</span><strong>@Model.NumeroFormateado</strong></div>
+    <div class="ticket-fila"><span>Fecha</span><span>@Model.FechaEmision.ToString("dd/MM/yyyy HH:mm")</span></div>
+    <div class="ticket-fila"><span>Cliente</span><span>@venta.Cliente?.Nombre</span></div>
+    @if (!string.IsNullOrWhiteSpace(venta.Cliente?.Cedula))
+    {
+        <div class="ticket-fila"><span>Cédula</span><span>@venta.Cliente!.Cedula</span></div>
+    }
+    <div class="ticket-fila"><span>Venta</span><span>#@venta.Id</span></div>
 
-    <p class="text-center mt-4 mb-0">¡Gracias por su compra!</p>
+    <hr />
+
+    <ul class="ticket-lineas">
+        @foreach (var d in venta.Detalles)
+        {
+            <li>
+                <div>@d.Producto?.Nombre</div>
+                <div class="ticket-fila">
+                    <span>@d.Cantidad.ToString("0.##") @d.Producto?.UnidadMedida x @d.PrecioUnitario.ToString("N2")</span>
+                    <span>@d.Importe.ToString("N2")</span>
+                </div>
+            </li>
+        }
+    </ul>
+
+    <hr />
+
+    <div class="ticket-fila"><span>Subtotal</span><span>@venta.Subtotal.ToString("N2")</span></div>
+    <div class="ticket-fila"><span>ITBIS</span><span>@venta.Itbis.ToString("N2")</span></div>
+    <div class="ticket-fila ticket-total"><span>TOTAL RD$</span><span>@venta.Total.ToString("N2")</span></div>
+
+    <hr />
+
+    <p class="ticket-centro mb-0">¡Gracias por su compra!<br />Vuelva pronto</p>
 </article>

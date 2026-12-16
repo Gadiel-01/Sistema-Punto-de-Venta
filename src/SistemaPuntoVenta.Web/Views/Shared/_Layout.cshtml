@@ -1,7 +1,7 @@
 @{
     var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
     string Activo(string nombre) => string.Equals(controlador, nombre, StringComparison.OrdinalIgnoreCase) ? "active" : "";
-    string Actual(string nombre) => Activo(nombre) == "active" ? "page" : "";
+    string? Actual(string nombre) => Activo(nombre) == "active" ? "page" : null;
 }
 <!DOCTYPE html>
 <html lang="es">
@@ -15,38 +15,41 @@
     <link rel="stylesheet" href="~/SistemaPuntoVenta.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header class="topbar">
-        <nav class="navbar navbar-expand-md navbar-dark" aria-label="Menú principal">
-            <div class="container-xl">
+    <div class="app">
+        <aside class="rail">
+            <div class="rail-cabeza">
                 <a class="marca" asp-controller="Home" asp-action="Index">
-                    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                        <rect width="32" height="32" rx="8" fill="#f5f3ee" />
-                        <path d="M7 13h18l-2 10a2 2 0 0 1-2 1.6H11a2 2 0 0 1-2-1.6L7 13Z" stroke="#183d2c" stroke-width="2" stroke-linejoin="round" />
-                        <path d="M12 13l3-5M20 13l-3-5" stroke="#183d2c" stroke-width="2" stroke-linecap="round" />
+                    <svg viewBox="0 0 34 34" aria-hidden="true">
+                        <path d="M3 9.5 9.5 3H30a1 1 0 0 1 1 1v20.5a1 1 0 0 1-.3.7L24 31.7a1 1 0 0 1-1.4 0L3.3 12.3A1 1 0 0 1 3 11.6Z" fill="#f2b631" transform="rotate(8 17 17)" />
+                        <circle cx="12.5" cy="10.5" r="2.4" fill="#1c1a16" transform="rotate(8 17 17)" />
+                        <path d="M14 21.5h8M14 17h11" stroke="#1c1a16" stroke-width="2.2" stroke-linecap="round" transform="rotate(8 17 17)" />
                     </svg>
-                    <span>Colmado POS</span>
+                    <span>Colmado<small>punto de venta</small></span>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
-                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar el menú">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav me-auto">
-                        <li class="nav-item"><a class="nav-link @Activo("Home")" aria-current="@Actual("Home")" asp-controller="Home" asp-action="Index">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link @Activo("Ventas")" aria-current="@Actual("Ventas")" asp-controller="Ventas" asp-action="Index">Ventas</a></li>
-                        <li class="nav-item"><a class="nav-link @Activo("Facturas")" aria-current="@Actual("Facturas")" asp-controller="Facturas" asp-action="Index">Facturas</a></li>
-                        <li class="nav-item"><a class="nav-link @Activo("Productos")" aria-current="@Actual("Productos")" asp-controller="Productos" asp-action="Index">Productos</a></li>
-                        <li class="nav-item"><a class="nav-link @Activo("Categorias")" aria-current="@Actual("Categorias")" asp-controller="Categorias" asp-action="Index">Categorías</a></li>
-                        <li class="nav-item"><a class="nav-link @Activo("Clientes")" aria-current="@Actual("Clientes")" asp-controller="Clientes" asp-action="Index">Clientes</a></li>
-                    </ul>
-                    <a class="btn btn-nueva-venta" asp-controller="Ventas" asp-action="Nueva">Nueva venta</a>
-                </div>
+                <button class="rail-boton" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false">Menú</button>
             </div>
-        </nav>
-    </header>
 
-    <div class="container-xl">
-        <main role="main">
+            <div class="collapse rail-menu" id="menuPrincipal">
+                <a class="btn-vender" asp-controller="Ventas" asp-action="Nueva">Nueva venta</a>
+                <nav aria-label="Menú principal">
+                    <a class="@Activo("Home")" aria-current="@Actual("Home")" asp-controller="Home" asp-action="Index">Inicio</a>
+
+                    <p class="rail-grupo">Caja</p>
+                    <a class="@Activo("Ventas")" aria-current="@Actual("Ventas")" asp-controller="Ventas" asp-action="Index">Ventas</a>
+                    <a class="@Activo("Facturas")" aria-current="@Actual("Facturas")" asp-controller="Facturas" asp-action="Index">Facturas</a>
+
+                    <p class="rail-grupo">Mercancía</p>
+                    <a class="@Activo("Productos")" aria-current="@Actual("Productos")" asp-controller="Productos" asp-action="Index">Productos</a>
+                    <a class="@Activo("Categorias")" aria-current="@Actual("Categorias")" asp-controller="Categorias" asp-action="Index">Categorías</a>
+
+                    <p class="rail-grupo">Clientela</p>
+                    <a class="@Activo("Clientes")" aria-current="@Actual("Clientes")" asp-controller="Clientes" asp-action="Index">Clientes</a>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="contenido" role="main">
             @RenderBody()
         </main>
     </div>
