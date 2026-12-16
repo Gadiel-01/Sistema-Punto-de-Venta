@@ -68,7 +68,21 @@
         <div><span>Subtotal</span><span>@venta.Subtotal.ToString("N2")</span></div>
         <div><span>ITBIS</span><span>@venta.Itbis.ToString("N2")</span></div>
         <div class="factura-total"><span>Total</span><span>RD$ @venta.Total.ToString("N2")</span></div>
+        @if (venta.MontoRecibido is not null)
+        {
+            <div><span>Recibido</span><span>@venta.MontoRecibido.Value.ToString("N2")</span></div>
+            <div><span>Devuelta</span><span>@venta.Devuelta!.Value.ToString("N2")</span></div>
+        }
+        @if (venta.EsCredito)
+        {
+            <div><span>Condición</span><span>Crédito (fiado)</span></div>
+        }
     </div>
+
+    @if (venta.Anulada)
+    {
+        <p class="factura-anulada">FACTURA ANULADA — @venta.MotivoAnulacion</p>
+    }
 
     <p class="factura-gracias">¡Gracias por su compra!</p>
 </article>

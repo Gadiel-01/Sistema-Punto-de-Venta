@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using SistemaPuntoVenta.Application.System;
+using SistemaPuntoVenta.Domain.Common;
 using SistemaPuntoVenta.Domain.Entities;
 
 namespace SistemaPuntoVenta.Web.Controllers;
@@ -70,7 +71,16 @@ public class CategoriasController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Eliminar(int id, CancellationToken ct)
     {
-        await _categoriaService.EliminarAsync(id, ct);
+        try
+        {
+            await _categoriaService.EliminarAsync(id, ct);
+            TempData["Mensaje"] = "Categoría eliminada.";
+        }
+        catch (ReglaNegocioException ex)
+        {
+            TempData["Error"] = ex.Message;
+        }
+
         return RedirectToAction(nameof(Index));
     }
 }

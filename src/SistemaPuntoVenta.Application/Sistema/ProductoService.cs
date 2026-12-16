@@ -1,4 +1,5 @@
-﻿using SistemaPuntoVenta.Domain.Entities;
+﻿using SistemaPuntoVenta.Domain.Common;
+using SistemaPuntoVenta.Domain.Entities;
 using SistemaPuntoVenta.Domain.Interfaces;
 
 namespace SistemaPuntoVenta.Application.System;
@@ -6,13 +7,16 @@ namespace SistemaPuntoVenta.Application.System;
 public class ProductoService
 {
     private readonly IRepositorio<Producto> _repositorio;
+    private readonly IRepositorio<DetalleVenta> _detalles;
     private readonly IUnidadDeTrabajo _unidadDeTrabajo;
 
     public ProductoService(
         IRepositorio<Producto> repositorio,
+        IRepositorio<DetalleVenta> detalles,
         IUnidadDeTrabajo unidadDeTrabajo)
     {
         _repositorio = repositorio;
+        _detalles = detalles;
         _unidadDeTrabajo = unidadDeTrabajo;
     }
 
@@ -53,6 +57,10 @@ public class ProductoService
 
         if (producto is null)
             return;
+
+        if (await _detalles.ExisteAsync(d => d.ProductoId == id, ct))
+            throw new ReglaNegocioException(
+                $"No se puede eliminar \"{producto.Nombre}\" porque ya se ha vendido. Las ventas anteriores necesitan seguir mostrándolo.");
 
         _repositorio.Eliminar(producto);
         await _unidadDeTrabajo.GuardarCambiosAsync(ct);

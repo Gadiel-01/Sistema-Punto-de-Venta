@@ -513,3 +513,38 @@ h3 { font-size: 1rem; font-weight: 600; }
     .venta-lineas td:first-child { grid-column: 1 / -1; }
     .venta-lineas td:last-child { grid-column: 1 / -1; text-align: right; }
 }
+
+/* ---------- Mejoras: cobro, fiado, estados, ordenar ---------- */
+.resumen-hoy { margin-bottom: 0.75rem; }
+.resumen small { display: block; color: var(--texto-2); font-size: 0.8rem; margin-top: 0.15rem; }
+.mas-vendidos { margin-bottom: 1rem; }
+.mas-vendidos .panel-titulo .text-muted { font-weight: 400; font-size: 0.85rem; }
+
+.etiqueta { display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; vertical-align: middle; }
+.etiqueta-pagada { background: var(--verde-suave); color: var(--verde); }
+.etiqueta-fiado { background: #FBF1D3; color: #7A5A00; }
+.etiqueta-anulada { background: #F6DADA; color: #8A1F1F; }
+
+.cobro { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }
+.cobro-fiado { flex: 1 1 18rem; }
+.cobro-efectivo { display: flex; gap: 1.5rem; align-items: flex-end; flex: 1 1 18rem; }
+.cobro-efectivo[hidden] { display: none; }
+.devuelta span { display: block; color: var(--texto-2); font-size: 0.85rem; }
+.devuelta strong { font-size: 1.35rem; color: var(--verde); }
+.devuelta strong.falta { color: #8A1F1F; }
+
+.zona-anular .anular-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.zona-anular .anular-form input { flex: 1 1 16rem; max-width: 28rem; }
+.abono-form { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: flex-end; }
+.abono-form > div { flex: 1 1 12rem; }
+
+/* Tablas ordenables */
+table[data-ordenable] thead th[data-col] { cursor: pointer; user-select: none; white-space: nowrap; }
+table[data-ordenable] thead th[data-col]:hover { color: var(--verde); }
+table[data-ordenable] thead th[data-col]::after { content: ""; display: inline-block; margin-left: 0.35rem; border: 4px solid transparent; opacity: 0.25; border-top-color: currentColor; vertical-align: middle; }
+table[data-ordenable] thead th[aria-sort="ascending"]::after { border-top-color: transparent; border-bottom-color: var(--verde); opacity: 1; margin-top: -4px; }
+table[data-ordenable] thead th[aria-sort="descending"]::after { border-top-color: var(--verde); opacity: 1; margin-top: 4px; }
+.cobro-fiado .form-check { display: flex; gap: 0.5rem; align-items: center; cursor: pointer; padding-left: 0; }
+.cobro-fiado .form-check-input { float: none; margin: 0; border-color: var(--texto-2); }
+.cobro-fiado .form-check-label { color: var(--texto); font-weight: 500; }
+.cobro-fiado .form-check-input:checked { background-color: var(--verde); border-color: var(--verde); }

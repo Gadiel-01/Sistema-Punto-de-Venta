@@ -29,9 +29,9 @@ else
         <span class="barra-info" data-contador="tabla-facturas">@Model.Count facturas</span>
     </div>
     <div class="tabla-panel">
-        <table class="table table-hover" id="tabla-facturas">
+        <table class="table table-hover" data-ordenable id="tabla-facturas">
             <thead>
-                <tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th class="num">Total</th><th><span class="visually-hidden">Acciones</span></th></tr>
+                <tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th class="num">Total</th><th>Estado</th><th><span class="visually-hidden">Acciones</span></th></tr>
             </thead>
             <tbody>
                 @foreach (var f in Model)
@@ -41,6 +41,7 @@ else
                         <td>@f.FechaEmision.ToString("dd/MM/yyyy HH:mm")</td>
                         <td>@f.Venta?.Cliente?.Nombre</td>
                         <td class="num">RD$ @f.Venta?.Total.ToString("N2")</td>
+                        <td>@if (f.Venta?.Anulada == true) { <span class="etiqueta etiqueta-anulada">Anulada</span> } else if (f.Venta?.EsCredito == true) { <span class="etiqueta etiqueta-fiado">Fiado</span> } else { <span class="etiqueta etiqueta-pagada">Pagada</span> }</td>
                         <td><div class="acciones"><a class="acc" asp-action="Ver" asp-route-id="@f.Id">Ver / imprimir</a></div></td>
                     </tr>
                 }

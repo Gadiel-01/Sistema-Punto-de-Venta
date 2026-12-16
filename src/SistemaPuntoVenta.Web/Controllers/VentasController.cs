@@ -41,8 +41,11 @@ public class VentasController(
 
         try
         {
-            var registrada = await ventaService.RegistrarAsync(modelo.ClienteId, lineas, ct);
-            TempData["Mensaje"] = $"Venta registrada. Factura {registrada.NumeroFactura}.";
+            var pago = new PagoVenta(modelo.EsCredito, modelo.MontoRecibido);
+            var registrada = await ventaService.RegistrarAsync(modelo.ClienteId, lineas, pago, ct);
+            TempData["Mensaje"] = modelo.EsCredito
+                ? $"Venta fiada registrada. Factura {registrada.NumeroFactura}."
+                : $"Venta registrada. Factura {registrada.NumeroFactura}.";
             return RedirectToAction("Ver", "Facturas", new { id = registrada.FacturaId });
         }
         catch (ReglaNegocioException ex)
@@ -52,10 +55,32 @@ public class VentasController(
         }
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Anular(int id, string? motivo, CancellationToken ct)
+    {
+        try
+        {
+            await ventaService.AnularAsync(id, motivo, ct);
+            TempData["Mensaje"] = "Venta anulada. Los productos volvieron al inventario.";
+        }
+        catch (ReglaNegocioException ex)
+        {
+            TempData["Error"] = ex.Message;
+        }
+
+        return RedirectToAction(nameof(Detalle), new { id });
+    }
+
     private async Task<IActionResult> MostrarFormulario(NuevaVentaViewModel modelo, CancellationToken ct)
     {
         if (modelo.Renglones.Count == 0)
             modelo.Renglones.Add(new());
+
+        // El cliente de contado viene seleccionado: en un colmado casi todas las ventas son de mostrador.
+        var contado = await clienteService.AsegurarClienteDeContadoAsync(ct);
+        if (modelo.ClienteId == 0)
+            modelo.ClienteId = contado.Id;
 
         ViewBag.Clientes = (await clienteService.ObtenerTodosAsync(ct)).OrderBy(c => c.Nombre).ToList();
         ViewBag.Productos = (await productoService.ObtenerTodosAsync(ct)).OrderBy(p => p.Nombre).ToList();

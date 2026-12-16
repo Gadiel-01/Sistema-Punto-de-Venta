@@ -1,0 +1,56 @@
+@using SistemaPuntoVenta.Application.Creditos
+@model IReadOnlyList<Deudor>
+@{
+    ViewData["Title"] = "Fiados";
+}
+
+<div class="pagina-cabecera">
+    <div>
+        <h1>Fiados</h1>
+        <p>Clientes que tienen compras pendientes de pago.</p>
+    </div>
+    <a asp-controller="Ventas" asp-action="Nueva" class="btn btn-primary">Nueva venta</a>
+</div>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success">@mensaje</div>
+}
+
+<div class="resumen resumen-hoy">
+    <a asp-action="Index"><span>Total por cobrar</span><strong>RD$ @Model.Sum(d => d.Pendiente).ToString("N2")</strong></a>
+    <a asp-action="Index"><span>Clientes con deuda</span><strong>@Model.Count</strong></a>
+</div>
+
+<div class="panel">
+@if (Model.Count == 0)
+{
+    <div class="estado-vacio">
+        <p>Nadie debe nada en este momento.</p>
+        <p class="nota">Para fiar, marca "Venta fiada" al registrar una venta a un cliente registrado.</p>
+    </div>
+}
+else
+{
+    <div class="tabla-panel">
+        <table class="table table-hover" data-ordenable>
+            <thead>
+                <tr><th>Cliente</th><th>Teléfono</th><th class="num">Ventas fiadas</th><th>Deuda desde</th><th class="num">Debe</th><th><span class="visually-hidden">Acciones</span></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@d.Cliente.Nombre</td>
+                        <td>@d.Cliente.Telefono</td>
+                        <td class="num">@d.Ventas</td>
+                        <td data-orden="@d.DesdeFecha.ToString("yyyyMMddHHmm")">@d.DesdeFecha.ToString("dd/MM/yyyy")</td>
+                        <td class="num"><strong>RD$ @d.Pendiente.ToString("N2")</strong></td>
+                        <td><div class="acciones"><a class="acc" asp-action="Cuenta" asp-route-id="@d.Cliente.Id">Ver cuenta / abonar</a></div></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+</div>

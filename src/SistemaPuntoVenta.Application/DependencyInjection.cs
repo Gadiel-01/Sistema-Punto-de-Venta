@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
+using SistemaPuntoVenta.Application.Creditos;
 using SistemaPuntoVenta.Application.Facturas;
+using SistemaPuntoVenta.Application.Inventario;
 using SistemaPuntoVenta.Application.Negocios;
 using SistemaPuntoVenta.Application.Sistema;
 using SistemaPuntoVenta.Application.System;
@@ -27,6 +29,11 @@ public static class DependencyInjection
 
         // Datos del negocio (inicio y factura)
         services.AddTransient<NegocioService>();
+
+        // Mejoras: entradas de mercancía, fiado y cifras del día
+        services.AddTransient<EntradaMercanciaService>();
+        services.AddTransient<CreditoService>();
+        services.AddTransient<PanelService>();
 
         return services;
     }

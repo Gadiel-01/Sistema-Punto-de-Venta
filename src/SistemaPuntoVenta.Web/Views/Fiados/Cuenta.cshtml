@@ -1,0 +1,78 @@
+@using SistemaPuntoVenta.Application.Creditos
+@model CuentaCliente
+@{
+    ViewData["Title"] = $"Cuenta de {Model.Cliente.Nombre}";
+}
+
+<div class="pagina-cabecera">
+    <div>
+        <h1>@Model.Cliente.Nombre</h1>
+        <p>Estado de cuenta de las ventas fiadas</p>
+    </div>
+    <a asp-action="Index" class="btn btn-secondary">Volver a fiados</a>
+</div>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success">@mensaje</div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
+<div class="resumen resumen-hoy">
+    <a asp-action="Cuenta" asp-route-id="@Model.Cliente.Id"><span>Debe en total</span><strong>RD$ @Model.Pendiente.ToString("N2")</strong></a>
+</div>
+
+@if (Model.Pendiente > 0)
+{
+    <section class="panel mb-3">
+        <h2 class="panel-titulo">Registrar abono</h2>
+        <div class="panel-cuerpo">
+            <form asp-action="Abonar" asp-route-id="@Model.Cliente.Id" method="post" class="abono-form">
+                <div>
+                    <label for="monto" class="form-label">Monto (RD$)</label>
+                    <input type="number" step="0.01" min="0.01" max="@Model.Pendiente.ToString(System.Globalization.CultureInfo.InvariantCulture)" name="monto" id="monto" class="form-control" required />
+                </div>
+                <div>
+                    <label for="nota" class="form-label">Nota (opcional)</label>
+                    <input type="text" name="nota" id="nota" maxlength="200" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar abono</button>
+            </form>
+            <p class="nota">El abono se aplica primero a las ventas más viejas.</p>
+        </div>
+    </section>
+}
+
+<div class="panel">
+@if (Model.Ventas.Count == 0)
+{
+    <div class="estado-vacio"><p>Este cliente no tiene ventas fiadas.</p></div>
+}
+else
+{
+    <div class="tabla-panel">
+        <table class="table table-hover" data-ordenable>
+            <thead>
+                <tr><th>Venta</th><th>Factura</th><th>Fecha</th><th class="num">Total</th><th class="num">Abonado</th><th class="num">Pendiente</th><th><span class="visually-hidden">Acciones</span></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.Ventas)
+                {
+                    <tr>
+                        <td>#@v.Id</td>
+                        <td>@(v.Factura?.NumeroFormateado ?? "—")</td>
+                        <td data-orden="@v.Fecha.ToString("yyyyMMddHHmm")">@v.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="num">RD$ @v.Total.ToString("N2")</td>
+                        <td class="num">RD$ @v.Abonado.ToString("N2")</td>
+                        <td class="num">@if (v.Pendiente > 0) { <strong>RD$ @v.Pendiente.ToString("N2")</strong> } else { <span class="etiqueta etiqueta-pagada">Saldada</span> }</td>
+                        <td><div class="acciones"><a class="acc" asp-controller="Ventas" asp-action="Detalle" asp-route-id="@v.Id">Ver</a></div></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+</div>

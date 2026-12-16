@@ -9,6 +9,7 @@ public class VentaConfiguration : IEntityTypeConfiguration<Venta>
     public void Configure(EntityTypeBuilder<Venta> builder)
     {
         builder.HasIndex(v => v.Fecha);
+        builder.Property(v => v.MotivoAnulacion).HasMaxLength(200);
 
         // Restrict: no se puede borrar un cliente con ventas.
         builder.HasOne(v => v.Cliente)

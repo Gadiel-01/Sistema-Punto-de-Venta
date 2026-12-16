@@ -20,6 +20,15 @@ public class Producto : EntidadBase
 
     public ICollection<DetalleVenta> DetallesVenta { get; set; } = new List<DetalleVenta>();
 
+    /// <summary>Entrada de mercancía: suma lo que llegó al almacén.</summary>
+    public void AgregarStock(decimal cantidad)
+    {
+        if (cantidad <= 0)
+            throw new ReglaNegocioException($"La cantidad de {Nombre} debe ser mayor que cero.");
+
+        Stock += cantidad;
+    }
+
     /// <summary>Regla de stock: nunca se vende más de lo que hay.</summary>
     public void DescontarStock(decimal cantidad)
     {

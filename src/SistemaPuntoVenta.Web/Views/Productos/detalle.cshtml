@@ -16,7 +16,7 @@
             <dt>Unidad de medida</dt><dd>@Model.UnidadMedida</dd>
             <dt>Precio de venta</dt><dd>RD$ @Model.PrecioVenta.ToString("N2")</dd>
             <dt>Existencia</dt><dd>@Model.Stock.ToString("0.##")</dd>
-            <dt>Categoría (ID)</dt><dd>@Model.CategoriaId</dd>
+            <dt>Categoría</dt><dd>@(((Dictionary<int, string>)ViewBag.Categorias).GetValueOrDefault(Model.CategoriaId, "—"))</dd>
         </dl>
         <div class="form-acciones">
             <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>

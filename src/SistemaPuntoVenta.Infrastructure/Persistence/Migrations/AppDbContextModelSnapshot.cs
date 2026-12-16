@@ -22,6 +22,38 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Abono", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("Monto")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Nota")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("VentaId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("VentaId");
+
+                    b.ToTable("Abonos", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Abonos_Monto", "[Monto] > 0");
+                        });
+                });
+
             modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Categoria", b =>
                 {
                     b.Property<int>("Id")
@@ -161,6 +193,40 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
                     b.ToTable("DetallesVenta", null, t =>
                         {
                             t.HasCheckConstraint("CK_DetallesVenta_Cantidad", "[Cantidad] > 0");
+                        });
+                });
+
+            modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.EntradaMercancia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Cantidad")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Nota")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("ProductoId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Fecha");
+
+                    b.HasIndex("ProductoId");
+
+                    b.ToTable("EntradasMercancia", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_EntradasMercancia_Cantidad", "[Cantidad] > 0");
                         });
                 });
 
@@ -398,15 +464,32 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("Anulada")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ClienteId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("EsCredito")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("Fecha")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaAnulacion")
                         .HasColumnType("datetime2");
 
                     b.Property<decimal>("Itbis")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("MontoRecibido")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("MotivoAnulacion")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<decimal>("Subtotal")
                         .HasPrecision(18, 2)
@@ -423,6 +506,17 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
                     b.HasIndex("Fecha");
 
                     b.ToTable("Ventas");
+                });
+
+            modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Abono", b =>
+                {
+                    b.HasOne("SistemaPuntoVenta.Domain.Entities.Venta", "Venta")
+                        .WithMany("Abonos")
+                        .HasForeignKey("VentaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Venta");
                 });
 
             modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.DetalleVenta", b =>
@@ -442,6 +536,17 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
                     b.Navigation("Producto");
 
                     b.Navigation("Venta");
+                });
+
+            modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.EntradaMercancia", b =>
+                {
+                    b.HasOne("SistemaPuntoVenta.Domain.Entities.Producto", "Producto")
+                        .WithMany()
+                        .HasForeignKey("ProductoId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Producto");
                 });
 
             modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Factura", b =>
@@ -494,6 +599,8 @@ namespace SistemaPuntoVenta.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("SistemaPuntoVenta.Domain.Entities.Venta", b =>
                 {
+                    b.Navigation("Abonos");
+
                     b.Navigation("Detalles");
 
                     b.Navigation("Factura");

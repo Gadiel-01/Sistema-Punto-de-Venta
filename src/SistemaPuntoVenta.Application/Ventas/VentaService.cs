@@ -24,8 +24,10 @@ public class VentaService(
 
     /// <summary>Registra una venta con varios productos y genera su factura.</summary>
     public async Task<VentaRegistrada> RegistrarAsync(
-        int clienteId, IReadOnlyCollection<LineaVenta> lineas, CancellationToken ct = default)
+        int clienteId, IReadOnlyCollection<LineaVenta> lineas, PagoVenta? pago = null, CancellationToken ct = default)
     {
+        pago ??= new PagoVenta();
+
         if (lineas.Count == 0)
             throw new ReglaNegocioException("Agrega al menos un producto a la venta.");
 
@@ -49,8 +51,8 @@ public class VentaService(
             // Se crea aquí dentro para que un reintento empiece desde cero.
             venta = new Venta { ClienteId = clienteId, Fecha = reloj.Ahora };
 
-            if (!await clientes.ExisteAsync(c => c.Id == clienteId, ct))
-                throw new ReglaNegocioException("Selecciona un cliente válido.");
+            var cliente = await clientes.ObtenerPorIdAsync(clienteId, ct)
+                ?? throw new ReglaNegocioException("Selecciona un cliente válido.");
 
             foreach (var linea in agrupadas)
             {
@@ -61,6 +63,7 @@ public class VentaService(
             }
 
             venta.CalcularTotales(opciones.TasaItbis);
+            venta.DefinirPago(cliente, pago.EsCredito, pago.MontoRecibido);
 
             // La factura nace con la venta, dentro de la misma transacción.
             venta.EmitirFactura(await generadorFactura.SiguienteAsync(ct), venta.Fecha);
@@ -71,5 +74,18 @@ public class VentaService(
         }, ct);
 
         return new VentaRegistrada(venta.Id, venta.Factura!.Id, venta.Factura.NumeroFormateado);
+    }
+
+    /// <summary>Anula la venta (y su factura) y devuelve los productos al inventario.</summary>
+    public async Task AnularAsync(int ventaId, string? motivo, CancellationToken ct = default)
+    {
+        await unidadDeTrabajo.EjecutarEnTransaccionAsync(async () =>
+        {
+            var venta = await ventas.ObtenerParaAnularAsync(ventaId, ct)
+                ?? throw new ReglaNegocioException("La venta no existe.");
+
+            venta.Anular(motivo, reloj.Ahora);
+            await unidadDeTrabajo.GuardarCambiosAsync(ct);
+        }, ct);
     }
 }

@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Inicio";
     var Negocio = (SistemaPuntoVenta.Domain.Entities.Negocio)ViewBag.Negocio;
+    var panel = (SistemaPuntoVenta.Application.Ventas.PanelVentas)ViewBag.Panel;
     string Dato(string? valor) => string.IsNullOrWhiteSpace(valor) ? "Sin registrar" : valor;
 }
 
@@ -18,12 +19,46 @@
     </div>
 </div>
 
+<div class="resumen resumen-hoy">
+    <a asp-controller="Ventas" asp-action="Index"><span>Vendido hoy</span><strong>RD$ @panel.TotalHoy.ToString("N2")</strong></a>
+    <a asp-controller="Facturas" asp-action="Index"><span>Facturas de hoy</span><strong>@panel.VentasHoy</strong></a>
+    <a asp-controller="Fiados" asp-action="Index"><span>Por cobrar (fiado)</span><strong>RD$ @panel.PorCobrar.ToString("N2")</strong><small>@panel.ClientesConDeuda @(panel.ClientesConDeuda == 1 ? "cliente debe" : "clientes deben")</small></a>
+</div>
+
 <div class="resumen">
     <a asp-controller="Ventas" asp-action="Index"><span>Ventas registradas</span><strong>@Model.Ventas</strong></a>
     <a asp-controller="Productos" asp-action="Index"><span>Productos</span><strong>@Model.Productos</strong></a>
     <a asp-controller="Clientes" asp-action="Index"><span>Clientes</span><strong>@Model.Clientes</strong></a>
     <a asp-controller="Categorias" asp-action="Index"><span>Categorías</span><strong>@Model.Categorias</strong></a>
 </div>
+
+<section class="panel mas-vendidos" aria-labelledby="titulo-vendidos">
+    <h2 class="panel-titulo" id="titulo-vendidos">Más vendidos <span class="text-muted">· últimos @panel.DiasMasVendidos días</span></h2>
+    @if (panel.MasVendidos.Count == 0)
+    {
+        <div class="estado-vacio"><p>Todavía no hay ventas en este período.</p></div>
+    }
+    else
+    {
+        <div class="tabla-panel">
+            <table class="table">
+                <thead><tr><th>#</th><th>Producto</th><th class="num">Cantidad</th><th class="num">Vendido</th></tr></thead>
+                <tbody>
+                    @for (var i = 0; i < panel.MasVendidos.Count; i++)
+                    {
+                        var p = panel.MasVendidos[i];
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>@p.Nombre</td>
+                            <td class="num">@p.Cantidad.ToString("0.##") @p.UnidadMedida</td>
+                            <td class="num">RD$ @p.Total.ToString("N2")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
 
 <div class="inicio">
     <section class="panel" aria-labelledby="titulo-accesos">

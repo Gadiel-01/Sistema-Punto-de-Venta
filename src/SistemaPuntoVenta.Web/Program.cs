@@ -8,7 +8,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 
 // Inyección de dependencias: cada capa registra sus propios servicios.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(opciones =>
+{
+    // Mensajes de validación en español.
+    var m = opciones.ModelBindingMessageProvider;
+    m.SetValueMustNotBeNullAccessor(_ => "Este campo es obligatorio.");
+    m.SetValueMustBeANumberAccessor(campo => $"{campo} debe ser un número.");
+    m.SetAttemptedValueIsInvalidAccessor((valor, campo) => $"El valor '{valor}' no es válido para {campo}.");
+});
 builder.Services.AddApplication();
 // Tasa de ITBIS: 18 % salvo que se indique otra en "Ventas:TasaItbis".
 builder.Services.AddSingleton(new OpcionesVenta(builder.Configuration.GetValue("Ventas:TasaItbis", 0.18m)));

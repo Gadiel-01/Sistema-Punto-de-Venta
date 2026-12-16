@@ -67,3 +67,5 @@
     .factura-encabezado { border-bottom-color: #000; }
     .factura-negocio { color: #000; }
 }
+
+.factura-anulada { text-align: center; font-weight: 700; color: #8A1F1F; border: 2px solid #8A1F1F; padding: 0.4rem; margin: 1rem 0 0; }
