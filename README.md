@@ -1,128 +1,93 @@
-# Sistema de Punto de Venta – ITLA
+# Colmado JRG – Sistema de Punto de Venta
 
-Proyecto final de la asignatura **Desarrollo con .NET** – ITLA.
-Sistema de Punto de Venta desarrollado en **C#**.
+Proyecto final de la asignatura **Desarrollo con .NET** – ITLA (Grupo 1).
+Sistema de punto de venta para un **colmado**, hecho en **C# / .NET 10** con **ASP.NET Core MVC**, **Entity Framework Core** y **SQL Server**.
 
-> **Estado:** Módulo 1 (arquitectura e infraestructura) implementado. Módulos 2, 3 y 4 pendientes.
+## Integrantes
 
----
+| # | Nombre |
+|---|--------|
+| 1 | Gadier De Los Santos Trinidad |
+| 2 | Jeycoll Osiris Arriaga Feliz |
+| 3 | Rosanny Altagracia Rodriguez Cabrera |
 
-## Descripción general
+## ¿Qué hace el sistema?
 
-Sistema de Punto de Venta orientado a un **colmado**, que permitirá gestionar catálogos (categorías, clientes y productos), registrar ventas con varios productos y generar la factura correspondiente. El detalle de diseño y alcance será acordado por los cuatro integrantes y documentado aquí.
+- **Catálogos:** productos, categorías y clientes (crear, editar, ver y eliminar, con validaciones y reglas de eliminación).
+- **Ventas:** varias líneas por venta, control de existencia, ITBIS (18 %), cobro con monto recibido y devuelta, transacción única.
+- **Facturas:** se generan automáticamente con número correlativo (`FAC-000001`) y tienen vista imprimible con los datos del negocio.
+- **Fiados:** ventas a crédito para clientes registrados, estado de cuenta y abonos.
+- **Inventario:** entrada de mercancía y anulación de ventas (devuelve el inventario).
+- **Inicio:** ventas del día, total por cobrar y productos más vendidos.
+- Búsqueda de productos al vender, tablas ordenables y datos del negocio editables.
 
-## Tecnologías previstas
+## Requisitos
 
-- C# / .NET
-- Entity Framework Core
-- SQL Server
-- ASP.NET Core MVC
-- Visual Studio Community
-- Git / GitHub
+- [SDK de .NET 10](https://dotnet.microsoft.com/download) (o Visual Studio 2026)
+- SQL Server (Express, Developer o LocalDB) en la misma PC
+- Git
 
-## Integrantes del equipo
+## Cómo clonar y ejecutar
 
-| # | Nombre | Usuario de GitHub |
-|---|--------|-------------------|
-| 1 | _(Rosanny)_ | _(Rosanny_W)_ |
-| 2 | _(Gadier)_ | _(Gadiel_01)_ |
-| 3 | _(Jeycoll)_ | _(jcollcortez)_ | 
+1. Clonar el repositorio:
 
+   ```powershell
+   git clone https://github.com/Gadiel-01/Sistema-Punto-de-Venta.git
+   cd Sistema-Punto-de-Venta
+   ```
 
-## Requisitos de la rúbrica (35 puntos)
+2. Revisar la cadena de conexión en `src/SistemaPuntoVenta.Web/appsettings.json`. Por defecto usa SQL Server local con autenticación de Windows:
 
-### Módulo 1 – Arquitectura e infraestructura (7.5 pts)
-- Onion Architecture organizada en cuatro proyectos.
-- Inyección de dependencias con tiempos de vida adecuados.
-- Entity Framework Core.
-- Relaciones entre entidades.
-- Migraciones.
-- Seed de datos.
-- Base de datos SQL Server funcionando.
+   ```
+   Server=localhost;Database=ColmadoPOS;Trusted_Connection=True;TrustServerCertificate=True
+   ```
 
-### Módulo 2 – Catálogos (7.5 pts)
-- CRUD de categorías.
-- CRUD de clientes.
-- CRUD de productos.
-- Validaciones.
-- Reglas de eliminación.
+   Si tu instancia tiene otro nombre (por ejemplo `localhost\SQLEXPRESS` o `(localdb)\MSSQLLocalDB`), cambia el valor de `Server`.
 
-### Módulo 3 – Ventas (7.5 pts)
-- Registro de ventas con varios productos.
-- Regla de stock.
-- Cálculo de totales.
-- Transacción única.
+3. Ejecutar:
 
-### Módulo 4 – Factura (7.5 pts)
-- Generación automática.
-- Número correlativo.
-- Vista imprimible.
+   ```powershell
+   dotnet run --project src/SistemaPuntoVenta.Web --launch-profile http
+   ```
 
-### Preguntas teóricas y técnicas (5 pts)
-El profesor realizará preguntas individuales a cada integrante y evaluará sus conocimientos y respuestas.
+   O en Visual Studio: abrir `SistemaPuntoVenta.slnx`, elegir `SistemaPuntoVenta.Web` como proyecto de inicio y presionar **F5**.
 
-### Condiciones importantes
-- Los módulos 2, 3 y 4 deben funcionar **completos** para recibir su puntuación.
-- Si el proyecto no compila o no puede ejecutarse siguiendo este README, el máximo es **17.5 puntos**.
+4. Abrir http://localhost:5265
 
-## Objetivos generales
+**No hay que crear la base de datos a mano.** Al iniciar, la aplicación crea la base `ColmadoPOS`, aplica las migraciones y carga los datos iniciales (categorías, productos y el cliente de contado).
 
-- Cumplir todos los criterios de la rúbrica.
-- Lograr que el proyecto compile y se ejecute siguiendo únicamente este README.
-- Que cada integrante comprenda y pueda explicar todo el sistema.
+### Datos de ejemplo (opcional)
 
-## Estructura de la solución (Onion Architecture)
+Para que el sistema no se vea vacío (10 categorías, 10 productos y 10 clientes), ejecutar una vez, con la aplicación ya iniciada una vez:
+
+```powershell
+sqlcmd -S localhost -E -C -I -d ColmadoPOS -f 65001 -i scripts\datos-de-ejemplo.sql
+```
+
+El script se puede repetir sin duplicar datos.
+
+### Si no se puede conectar a SQL Server
+
+- Verifica que el servicio de SQL Server esté iniciado.
+- Ajusta `Server` en `appsettings.json` al nombre real de tu instancia.
+- Para usar usuario y clave, copia `src/SistemaPuntoVenta.Web/appsettings.Local.example.json` como `appsettings.Local.json` y escribe tu cadena de conexión. Ese archivo está en `.gitignore` y nunca se sube al repositorio.
+
+## Arquitectura (Onion Architecture, 4 proyectos)
 
 | Proyecto | Capa | Depende de |
 |----------|------|------------|
-| `src/SistemaPuntoVenta.Domain` | Entidades y contratos de datos | Nada |
+| `src/SistemaPuntoVenta.Domain` | Entidades, reglas de negocio e interfaces | Nada |
 | `src/SistemaPuntoVenta.Application` | Casos de uso y servicios | Domain |
-| `src/SistemaPuntoVenta.Infrastructure` | EF Core, SQL Server, migraciones y seed | Application, Domain |
+| `src/SistemaPuntoVenta.Infrastructure` | EF Core, SQL Server, repositorios, migraciones y seed | Application, Domain |
 | `src/SistemaPuntoVenta.Web` | Interfaz ASP.NET Core MVC | Application, Infrastructure |
 
-### Tiempos de vida (inyección de dependencias)
+### Inyección de dependencias (tiempos de vida)
 
 | Servicio | Tiempo de vida | Motivo |
 |----------|----------------|--------|
-| `AppDbContext`, `IRepositorio<T>`, `IUnidadDeTrabajo` | Scoped | Una misma unidad de datos por petición web |
-| `IResumenSistemaService` | Transient | Sin estado y ligero |
-| `IRelojSistema` | Singleton | Sin estado, compartido por toda la aplicación |
-
-## Instalación y ejecución
-
-Requisitos: Visual Studio 2026 (o el SDK de .NET 10) y SQL Server.
-
-1. Clona el repositorio.
-2. Revisa la sección de configuración de SQL Server.
-3. En Visual Studio abre `SistemaPuntoVenta.slnx`, elige `SistemaPuntoVenta.Web` como proyecto de inicio y presiona **F5**.
-
-Desde la terminal:
-
-```powershell
-dotnet run --project src/SistemaPuntoVenta.Web --launch-profile http
-```
-
-Luego abre http://localhost:5265. La página de inicio muestra cuántos registros hay en la base de datos.
-
-## Configuración de SQL Server
-
-### A) Con un SQL Server propio (opción por defecto)
-
-`appsettings.json` apunta a `localhost` con autenticación de Windows. Al iniciar, la aplicación crea la base `ColmadoPOS`, aplica las migraciones y carga los datos iniciales. Si tu instancia tiene otro nombre (por ejemplo `localhost\SQLEXPRESS`), cambia `Server` en la cadena de conexión.
-
-### B) Con la base compartida del equipo
-
-1. Instala [Tailscale](https://tailscale.com/download) y acepta la invitación del dueño del servidor.
-2. En `src/SistemaPuntoVenta.Web`, copia `appsettings.Local.example.json` como `appsettings.Local.json`.
-3. Escribe la clave que te den por privado (la IP del servidor ya viene puesta).
-
-`appsettings.Local.json` está en `.gitignore`: **nunca subas la clave a GitHub**. La PC servidor debe estar encendida y conectada a Tailscale.
-
-En la PC servidor (una sola vez, PowerShell como administrador):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\configurar-servidor-bd.ps1
-```
+| `AppDbContext`, repositorios, `IUnidadDeTrabajo` | Scoped | Una misma unidad de datos por petición web |
+| Servicios de Application (`VentaService`, `ProductoService`, etc.) | Transient | Sin estado propio |
+| `IRelojSistema`, `OpcionesVenta` | Singleton | Sin estado, compartidos por toda la aplicación |
 
 ## Migraciones
 
@@ -132,19 +97,10 @@ dotnet ef migrations add NombreDelCambio --project src/SistemaPuntoVenta.Infrast
 dotnet ef database update --project src/SistemaPuntoVenta.Infrastructure --startup-project src/SistemaPuntoVenta.Web
 ```
 
-La base compartida es de todos: avisa al equipo antes de aplicarle una migración.
-
 ## Contribución de los integrantes
-
-> Se completará durante el desarrollo, indicando qué aportó cada integrante.
 
 | Integrante | Contribución |
 |------------|--------------|
-| Integrante 1 (Rosanny) | Módulo 2: CRUD de categorías, CRUD de clientes, CRUD de productos, validaciones y reglas de eliminación |
-| Integrante 2 (Gadier) | Módulo 1 y 4: arquitectura Onion, inyección de dependencias, EF Core, migraciones, seed y base de datos SQL Server, entre otras cosas |
-| Integrante 3 (Jeycol) | Módulo 3: registro de ventas con varios productos, regla de stock, cálculo de totales y transacción única |
-
-
-## Documentación
-
-La carpeta [`docs/`](docs/) está reservada para la documentación del proyecto (decisiones, diagramas, notas del equipo).
+| Gadier De Los Santos Trinidad | Módulo 1 (arquitectura Onion, inyección de dependencias, EF Core, migraciones, seed y base de datos) y Módulo 4 (facturación); diseño de la interfaz, datos del negocio, fiado, anulación, entrada de mercancía y mejoras generales |
+| Jeycoll Osiris Arriaga Feliz | Módulo 3: registro de ventas con varios productos, regla de stock, cálculo de totales y transacción única |
+| Rosanny Altagracia Rodriguez Cabrera | Módulo 2: CRUD de categorías, clientes y productos, validaciones y reglas de eliminación |
